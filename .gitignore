@@ -1,0 +1,40 @@
+# Data (kommer fra NAV — ikke i git)
+data/raw/*
+!data/raw/.gitkeep
+data/clean/*
+!data/clean/.gitkeep
+!data/clean/tiltakskode_kategorier.csv
+
+# Output
+output/tabeller/*
+!output/tabeller/.gitkeep
+output/figurer/*
+!output/figurer/.gitkeep
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+renv/library/
+renv/staging/
+
+# Shinylive
+_extensions/
+site/
+_site/
+.quarto/
+*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Diverse
+*.pdf
+!README.md
