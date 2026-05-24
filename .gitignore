@@ -19,12 +19,15 @@ output/figurer/*
 renv/library/
 renv/staging/
 
-# Shinylive
+# Shinylive / Quarto
 _extensions/
 site/
 _site/
 .quarto/
 *.html
+*_files/
+*_files_rendered/
+shinylive-sw.js
 
 # Python
 __pycache__/

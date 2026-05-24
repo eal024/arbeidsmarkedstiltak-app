@@ -7,9 +7,18 @@
 ## Oppstart av ny økt
 
 1. Les denne filen (CLAUDE.md)
-2. Les siste fil i `log/` — hvor slapp vi
+2. Les siste entry i `log/progress.md` — hvor slapp vi
 3. Formuler målet for økten
 4. Spør om noe er uklart
+
+## Loggrutine — fordi økter blir avbrutt (mobil)
+
+Brukeren jobber ofte fra mobil og blir avbrutt. For at neste økt skal gjenopptas trivielt:
+
+- **Mikro-commit** ved naturlige stoppunkter (etter hver delfase: 1a, 1b, ...), ikke vent til hele fasen er ferdig
+- **Kort entry i `log/progress.md`** ved hver pause, ikke kun ved øktslutt — én linje holder: "Avbrutt midt i 1b — har lastet ned 2024, mangler 2016–2023"
+- **Hold `log/todo.md` synkronisert** — kryss av fortløpende
+- Ved tegn til avbrudd (kort melding, "må gå"): foreslå commit + logg før vi slutter
 
 ---
 
@@ -45,20 +54,22 @@ Månedlig. Når NAV publiserer ny TILT-fil:
 
 ```
 data/raw/        NAV TILT Excel (én fil per måned)
-   ↓ code/R/01_parse_nav.R
+   ↓ code/R/01_parse_nav.R → 02_aggreger.R → 03_eksporter_json.R
 data/clean/      RDS/CSV — én tidsserie per tiltakstype × målgruppe
-   ↓ app/app.R leser herfra (bundlet med Shinylive)
-app/             Shiny-app (UI + server + helpers)
+data/web/        JSON-eksport for OJS (oversikt, hovedgrupper, tiltakstyper)
+   ↓ arbeidsmarkedstiltak.qmd (OJS + Plot.js) leser herfra
    ↓ quarto render
-output/          Shinylive-HTML embeddet i Quarto-side
+output/          Statisk HTML embeddet i Quarto-side
    ↓ kopier til homepage/posts/ eller dedikert side
 ```
 
-### Hvorfor Shinylive (ikke server-Shiny eller NAIS)?
+### Hvorfor Quarto + OJS + Plot.js (ikke Shinylive eller server-Shiny)?
 
 - Statisk hosting via Quarto Pub — ingen serverkostnad
-- Hele dataen pakkes med (~MB-skala, holder fint)
-- Samme R-kode kan migreres til NAIS senere uten omskrivning hvis behov
+- Total nedlast få MB (vs. 108 MB for Shinylive-bundlet) — instant første-last
+- All R-logikk kjøres lokalt før publisering; bare ferdig JSON sendes til klient
+- OJS gir reaktivitet uten manuell event-håndtering
+- Stack matcher allerede hjemmesiden (Quarto)
 
 ---
 
@@ -79,6 +90,7 @@ Inspirasjon: [andreaskostol.no/ai](https://www.andreaskostol.no/ai/) — tab-nav
 | 2026-05-23 | Shinylive (WebAssembly) framfor server-Shiny | Statisk hosting via Quarto Pub matcher eksisterende stack |
 | 2026-05-23 | Data + pipeline kopieres inn (ikke symlink mot literature-almp) | App-repo er selvstendig; månedlig oppdatering blir trygt |
 | 2026-05-23 | Mars 2026 er startsnapshot | Dekker begge målgrupper, koblet til kap. 634 og von Simson 2023 |
+| 2026-05-24 | Bytte fra Shinylive til Quarto + OJS + Plot.js | Verifikasjonstest viste 108 MB statisk bundle vs <2 MB for OJS — første-last avgjørende. R kjøres lokalt før publisering, kun JSON sendes til klient. Se `notater/2026-05-24_implementeringsplan.md`. |
 
 ---
 
@@ -93,11 +105,12 @@ Inspirasjon: [andreaskostol.no/ai](https://www.andreaskostol.no/ai/) — tab-nav
 
 | Formål | Plassering |
 |--------|------------|
-| Shiny-app | `app/app.R` |
-| UI-moduler | `app/R/` (planlagt) |
-| Data-pipeline | `code/R/01_parse_nav.R`, `02_aggreger.R`, ... |
-| Renset data (input til app) | `data/clean/` |
+| Hovedside (OJS + Plot.js) | `arbeidsmarkedstiltak.qmd` (planlagt — i app-roten) |
+| Data-pipeline | `code/R/00_last_ned.R`, `01_parse_nav.R`, `02_aggreger.R`, `03_eksporter_json.R` |
+| Renset data (R-internt) | `data/clean/` |
+| JSON-eksport (input til OJS) | `data/web/` |
 | Tiltakskode-mapping | `data/clean/tiltakskode_kategorier.csv` |
+| Arkivert Shinylive-utkast | `legacy/2026-05-23_shinylive_test*` |
 
 ---
 
@@ -125,12 +138,12 @@ Hele tiltaksporteføljen for begge målgrupper. Ingen ekskludering. Tidsdimensjo
 - **Erfaring fra literature-almp (les denne):** NAV/SSB/Norges Bank bruker `dato = 1. i måneden`. Andre kilder (EIA o.l.) bruker 15. Normaliser alltid med `lubridate::floor_date(., "month")` før merge — ellers blir det 100 % NA i én kolonne, ofte usynlig uten `summary()`.
 - **NAV HL100-URL har versjonshash som byttes ved hver oppdatering** — ikke hardkod nedlastings-URL i scripts.
 - **TILT-formatbruddet 2023:** TILT030 → TILT130. Alder × målgruppe ble slått sammen. Sjekk format før parsing.
-- **Shinylive-bundles:** Hele R-pakker som `dplyr`, `ggplot2` lastes i klient. Hold pakkebruk minimal og prefer base R/data.table der mulig.
+- **Stack er nå Quarto + OJS + Plot.js:** R kjøres lokalt, JSON eksporteres til `data/web/`, OJS i `.qmd` leser herfra. Pakkestørrelse i klienten er ikke et issue lenger — men hold JSON-filene < 500 KB hver.
 
 ---
 
 ## Status
 
-**Fase:** Oppstart (2026-05-23)
+**Fase:** Fase 0 bestått (2026-05-24) — Quarto + OJS + Plot.js verifisert med `2026-05-24_ojs_test.qmd`.
 
-Repo opprettet. Pipeline og data fra `literature-almp` kopieres inn. Neste steg: minimal Shinylive-app som leser én tiltakstype og viser tidsutvikling — så bygger vi tab-strukturen.
+Neste steg: **Fase 1** — utvide datapipelinen og bygge JSON-eksport. Se `notater/2026-05-24_implementeringsplan.md` for full faseinndeling.

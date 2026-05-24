@@ -1,0 +1,87 @@
+---
+title: "Shinylive + highcharter — verifikasjonstest"
+engine: knitr
+format:
+  html:
+    page-layout: full
+    toc: false
+filters:
+  - shinylive
+---
+
+Minimal test for å verifisere at `highcharter` fungerer i Shinylive-bundlet.
+
+```{shinylive-r}
+#| standalone: true
+#| viewerHeight: 500
+
+library(shiny)
+library(highcharter)
+
+# Falske månedlige data, 2016-2026 — strukturen vi planlegger å bruke senere
+set.seed(1)
+months <- seq(as.Date("2016-01-01"), as.Date("2026-03-01"), by = "month")
+n <- length(months)
+df <- data.frame(
+  periode = months,
+  arbeidssokere = round(12000 + 1500 * sin(seq_len(n) / 6) + cumsum(rnorm(n, 5, 30))),
+  nedsatt       = round(60000 + 2000 * cos(seq_len(n) / 8) + cumsum(rnorm(n, 10, 50)))
+)
+
+ui <- fluidPage(
+  tags$h3("Deltakere i NAVs arbeidsmarkedstiltak"),
+  tags$p("Test av highcharter i Shinylive — falske data."),
+  selectInput("vis", "Vis:",
+              choices = c("Begge målgrupper" = "begge",
+                          "Kun arbeidssøkere" = "arbeidssokere",
+                          "Kun nedsatt arbeidsevne" = "nedsatt"),
+              selected = "begge"),
+  highchartOutput("plot", height = "380px")
+)
+
+server <- function(input, output, session) {
+  output$plot <- renderHighchart({
+    hc <- highchart() |>
+      hc_chart(style = list(fontFamily = "system-ui, sans-serif")) |>
+      hc_title(text = NULL) |>
+      hc_xAxis(type = "datetime") |>
+      hc_yAxis(title = list(text = "Antall deltakere"),
+               gridLineColor = "#eee") |>
+      hc_legend(enabled = input$vis == "begge") |>
+      hc_tooltip(shared = TRUE, valueDecimals = 0) |>
+      hc_plotOptions(line = list(marker = list(enabled = FALSE)))
+
+    if (input$vis %in% c("begge", "arbeidssokere")) {
+      hc <- hc |> hc_add_series(
+        name = "Ordinære arbeidssøkere",
+        data = list_parse2(data.frame(
+          x = as.numeric(df$periode) * 86400000,
+          y = df$arbeidssokere
+        )),
+        color = "#1a6b4a", type = "line"
+      )
+    }
+    if (input$vis %in% c("begge", "nedsatt")) {
+      hc <- hc |> hc_add_series(
+        name = "Nedsatt arbeidsevne",
+        data = list_parse2(data.frame(
+          x = as.numeric(df$periode) * 86400000,
+          y = df$nedsatt
+        )),
+        color = "#2c3e50", type = "line"
+      )
+    }
+    hc
+  })
+}
+
+shinyApp(ui, server)
+```
+
+## Hva sjekkes
+
+- Lastes appen i nettleseren?
+- Reagerer dropdown-velger på input?
+- Tegner highcharts en linjegraf?
+- Tooltip og legend fungerer?
+- Hvor lang er første-last (bundle-størrelse + WASM-warmup)?

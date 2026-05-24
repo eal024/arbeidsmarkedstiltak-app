@@ -1,0 +1,107 @@
+---
+title: "OJS + Plot.js — verifikasjonstest"
+format:
+  html:
+    page-layout: full
+    toc: false
+---
+
+Minimal test for å verifisere at Observable JS + Plot.js fungerer i Quarto, og at
+ytelsen er det vi forventer (instant load — i motsetning til Shinylive-bundlet).
+
+```{ojs}
+//| label: fake-data
+data = {
+  const start = new Date(2016, 0, 1);
+  const end   = new Date(2026, 2, 1);
+  const rows  = [];
+  let dt = start;
+  let i  = 0;
+  while (dt <= end) {
+    rows.push({
+      periode:    new Date(dt),
+      maalgruppe: "Arbeidssøkere",
+      deltakere:  Math.round(12000 + 1500 * Math.sin(i / 6) + i * 5)
+    });
+    rows.push({
+      periode:    new Date(dt),
+      maalgruppe: "Nedsatt arbeidsevne",
+      deltakere:  Math.round(60000 + 2000 * Math.cos(i / 8) + i * 10)
+    });
+    dt = new Date(dt.getFullYear(), dt.getMonth() + 1, 1);
+    i++;
+  }
+  return rows;
+}
+```
+
+```{ojs}
+//| label: kontroller
+viewof valg = Inputs.select(
+  ["Begge målgrupper", "Kun arbeidssøkere", "Kun nedsatt arbeidsevne"],
+  { label: "Vis:" }
+)
+```
+
+```{ojs}
+//| label: filtrer
+filtrert = {
+  if (valg === "Kun arbeidssøkere")        return data.filter(d => d.maalgruppe === "Arbeidssøkere");
+  if (valg === "Kun nedsatt arbeidsevne")  return data.filter(d => d.maalgruppe === "Nedsatt arbeidsevne");
+  return data;
+}
+```
+
+```{ojs}
+//| label: plot
+Plot.plot({
+  marginRight: 140,
+  height: 380,
+  x: { label: "Periode", grid: false },
+  y: { label: "Antall deltakere", grid: true, nice: true },
+  color: {
+    domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+    range:  ["#1a6b4a", "#2c3e50"],
+    legend: false
+  },
+  marks: [
+    Plot.ruleY([0]),
+    Plot.line(filtrert, {
+      x: "periode",
+      y: "deltakere",
+      stroke: "maalgruppe",
+      strokeWidth: 2
+    }),
+    Plot.text(
+      filtrert.filter(d => d.periode.getTime() === d3.max(filtrert, x => x.periode.getTime())),
+      {
+        x: "periode",
+        y: "deltakere",
+        text: "maalgruppe",
+        textAnchor: "start",
+        dx: 6,
+        fill: "maalgruppe",
+        fontWeight: 600
+      }
+    ),
+    Plot.tip(
+      filtrert,
+      Plot.pointerX({
+        x: "periode",
+        y: "deltakere",
+        stroke: "maalgruppe",
+        title: d =>
+          `${d.maalgruppe}\n${d.periode.toLocaleDateString("no-NO", { year: "numeric", month: "long" })}\n${d.deltakere.toLocaleString("no-NO")} deltakere`
+      })
+    )
+  ]
+})
+```
+
+## Hva sjekkes
+
+- Lastes siden raskt (< 2 sek)?
+- Reagerer dropdown-velger på input?
+- Tegner Plot.js linjegrafen pent?
+- Direkte etiketter ved linjens ende — leselig?
+- Total nedlast (HTML + JS): hvor mye?

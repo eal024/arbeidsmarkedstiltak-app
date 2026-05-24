@@ -7,6 +7,11 @@
 - [ ] Skriv `_quarto.yml` for Shinylive-bundlet
 - [ ] Avklare tab-struktur: hvilke tre spørsmål skal appen svare på?
 - [ ] Embed-test mot homepage — lag en testside i `homepage/posts/` som inkluderer Shinylive-bundlet
+- [ ] Når embed er klart: legg lenke til appen på navbar i homepage (`_quarto.yml`), ikke som vanlig post
+
+## Systemavhengigheter
+
+- [ ] Installer `libarchive-dev` (`sudo apt install libarchive-dev`) — kreves av R-pakken `archive`, som er dep for `shinylive`
 
 ## Datapipeline
 
