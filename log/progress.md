@@ -4,6 +4,28 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 3: Tab 2 (Hovedgrupper) + embed på homepage
+
+**Gjort:**
+- Restrukturert `arbeidsmarkedstiltak.qmd` med Quarto `panel-tabset`: Tab 1 (Oversikt) + Tab 2 (Hovedgrupper)
+- Tab 2 lar bruker velge målgruppe via radio. Default: Nedsatt arbeidsevne (9 hovedgrupper)
+- Small multiples i 2-kolonne CSS-grid (1-kolonne på mobil) med Plot.plot per hovedgruppe
+- Sortering: største hovedgruppe øverst-til-venstre, deretter descending. Siste verdi i grønt i panel-tittel
+- Healy-stil: grå base for full historikk, grønn fremheving for siste 12 mnd
+- Tooltip per panel viser hovedgruppe-navn, måned og deltakerantall
+- Embed på homepage: `homepage/posts/2026-05-24_arbeidsmarkedstiltak/index.qmd` med data/web/ kopiert inn
+
+**Verifisert med playwright:**
+- 2 tabs detektert (Oversikt, Hovedgrupper)
+- 9 hg-paneler for nedsatt arbeidsevne, sortert descending (Oppfølging 15 108 → Tilrettelegging 303)
+- 0 errors / 0 warnings / 0 network failures både i app-repo og homepage-render
+
+**Klar til publisering:** `cd ~/Documents/homepage && quarto publish quarto-pub` — Tab 3 (Tiltakstyper) kan legges til senere uten å bryte publiseringen.
+
+**Neste:** Fase 4 — Tab 3 (Tiltakstype) med kaskaderende dropdown og CSV-eksport.
+
+---
+
 ## 2026-05-24 — Fase 2: Tab 1 (Oversikt) — `arbeidsmarkedstiltak.qmd`
 
 **Gjort:**

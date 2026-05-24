@@ -1,12 +1,26 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 3 (Tab 2 Hovedgruppe)
+## Aktivt — Fase 4 (Tab 3 Tiltakstype)
 
-- [ ] Bestem tab-struktur: Quarto `panel-tabset` vs. egne `.qmd`-filer
-- [ ] Small multiples grid via `Plot.plot` med `fy:` facet — én panel per hovedgruppe
-- [ ] Målgruppe-radio (Arbeidssøkere / Nedsatt)
-- [ ] Sortering: største hovedgruppe øverst-til-venstre, minste nederst
-- [ ] Grå base + grønn fremheving siste 12 mnd (Healy-stil)
+- [ ] Kaskaderende dropdown: målgruppe → hovedgruppe → undertyper
+- [ ] Last `tiltakstyper_arbeidssokere.json` eller `tiltakstyper_nedsatt.json` etter valg
+- [ ] Stack-plot eller small multiples av undertyper (vurder)
+- [ ] CSV-eksport (Inputs.button + Blob)
+- [ ] Brudd-håndtering også for arbeidssøker-undertyper
+
+## Pågående — publisering
+
+- [ ] Publiser homepage: `cd ~/Documents/homepage && quarto publish quarto-pub`
+- [ ] Vurder å legge appen i navbar (Q8) når Tab 3 er ferdig
+
+## Lukket — Fase 3 (Tab 2 Hovedgruppe)
+
+- [x] Quarto `panel-tabset` valgt (én side med tabs, ikke flere filer)
+- [x] Small multiples per hovedgruppe via separate Plot.plot i CSS grid
+- [x] Målgruppe-radio (default Nedsatt arbeidsevne)
+- [x] Sortering descending etter siste verdi
+- [x] Grå base + grønn siste 12 mnd
+- [x] Embed på homepage
 
 ## Lukket — Fase 2 (Tab 1 Oversikt)
 

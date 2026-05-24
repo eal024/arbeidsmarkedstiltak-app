@@ -56,6 +56,31 @@ format:
             padding-top: 0.75rem;
             border-top: 1px solid #e2e5e7;
           }
+          .hg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 1.5rem;
+            margin-top: 1rem;
+          }
+          @media (max-width: 768px) {
+            .hg-grid { grid-template-columns: 1fr; }
+          }
+          .hg-panel {
+            border-top: 1px solid #e2e5e7;
+            padding-top: 0.5rem;
+          }
+          .hg-tittel {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+          }
+          .hg-tittel .hg-verdi {
+            color: #1a6b4a;
+            font-variant-numeric: tabular-nums;
+          }
         </style>
 ---
 
@@ -63,6 +88,8 @@ format:
 //| label: last-data
 //| echo: false
 oversikt = FileAttachment("data/web/oversikt.json").json()
+  .then(rows => rows.map(d => ({...d, periode: new Date(d.periode)})))
+hovedgrupper = FileAttachment("data/web/hovedgrupper.json").json()
   .then(rows => rows.map(d => ({...d, periode: new Date(d.periode)})))
 metadata = FileAttachment("data/web/metadata.json").json()
 ```
@@ -96,11 +123,21 @@ delta_mnd_pct  = (totalt_naa - totalt_forrige) / totalt_forrige * 100
 ```
 
 ```{ojs}
-//| label: kpi-bokser
+//| label: hjelpere
 //| echo: false
 fmt_n   = d3.format(",.0f")
 fmt_pct = d3.format("+,.1f")
 fmt_mnd = d => d.toLocaleDateString("no-NO", { year: "numeric", month: "long" })
+fmt_int = n => fmt_n(n).replace(/,/g, " ")
+```
+
+::: {.panel-tabset}
+
+## Oversikt
+
+```{ojs}
+//| label: kpi-bokser
+//| echo: false
 
 html`
 <div class="pastandstittel">
@@ -229,13 +266,109 @@ Plot.plot({
         title:  d =>
           `${d.maalgruppe}\n` +
           `${fmt_mnd(d.periode)}\n` +
-          `${fmt_n(d.antall).replace(/,/g, " ")} deltakere` +
+          `${fmt_int(d.antall)} deltakere` +
           (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
       })
     )
   ]
 })
 ```
+
+## Hovedgrupper
+
+```{ojs}
+//| label: hg-velger
+//| echo: false
+viewof hg_maalgruppe = Inputs.radio(
+  ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+  { label: "Målgruppe:", value: "Nedsatt arbeidsevne" }
+)
+```
+
+```{ojs}
+//| label: hg-data
+//| echo: false
+hg_filtrert = hovedgrupper.filter(d => d.maalgruppe === hg_maalgruppe)
+
+// Sorter hovedgrupper etter siste verdi, høyest først
+hg_sortert = {
+  const siste = unike_perioder[unike_perioder.length - 1];
+  const sum = d3.rollup(
+    hg_filtrert.filter(d => d.periode.getTime() === siste.getTime()),
+    v => v[0].antall,
+    d => d.hovedgruppe
+  );
+  return [...sum.entries()]
+    .sort((a, b) => d3.descending(a[1], b[1]))
+    .map(([hg]) => hg);
+}
+
+// Siste 12 måneder for grønn fremheving
+hg_siste_12 = {
+  const cutoff = unike_perioder[unike_perioder.length - 12];
+  return hg_filtrert.filter(d => d.periode.getTime() >= cutoff.getTime());
+}
+```
+
+```{ojs}
+//| label: hg-grid
+//| echo: false
+htl.html`
+<div class="hg-grid">
+  ${hg_sortert.map(hg => {
+    const data        = hg_filtrert.filter(d => d.hovedgruppe === hg);
+    const data_siste  = hg_siste_12.filter(d => d.hovedgruppe === hg);
+    const siste_verdi = data[data.length - 1]?.antall ?? 0;
+
+    return htl.html`<div class="hg-panel">
+      <div class="hg-tittel">
+        <span>${hg}</span>
+        <span class="hg-verdi">${fmt_int(siste_verdi)}</span>
+      </div>
+      ${Plot.plot({
+        height:       110,
+        marginLeft:   45,
+        marginRight:  12,
+        marginTop:    8,
+        marginBottom: 22,
+        x: { label: null, type: "time" },
+        y: {
+          label:      null,
+          grid:       true,
+          nice:       true,
+          tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
+        },
+        marks: [
+          Plot.ruleY([0], { stroke: "#9ca3a3" }),
+          Plot.line(data, {
+            x:           "periode",
+            y:           "antall",
+            stroke:      "#9ca3a3",
+            strokeWidth: 1.5,
+            curve:       "monotone-x"
+          }),
+          Plot.line(data_siste, {
+            x:           "periode",
+            y:           "antall",
+            stroke:      "#1a6b4a",
+            strokeWidth: 2,
+            curve:       "monotone-x"
+          }),
+          Plot.tip(data, Plot.pointerX({
+            x:     "periode",
+            y:     "antall",
+            title: d =>
+              `${hg}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere`
+          }))
+        ]
+      })}
+    </div>`;
+  })}
+</div>
+`
+```
+
+:::
 
 ```{ojs}
 //| label: kildefooter
