@@ -1,13 +1,18 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 2 (Tab 1 Oversikt)
+## Aktivt — Fase 3 (Tab 2 Hovedgruppe)
 
-- [ ] `arbeidsmarkedstiltak.qmd` i app-roten — Quarto-side med OJS-celler
-- [ ] OJS fetcher `data/web/oversikt.json` + `metadata.json`
-- [ ] Påstandstittel + 3 KPI-bokser (deltakere arbeidssøkere, nedsatt, total)
-- [ ] Plot.js-linje: 2 målgrupper, hele tidsspennet 2019–2026, brudd-perioder dempes
-- [ ] Datakilde-footer (NAV TILT, sist oppdatert fra metadata)
-- [ ] Verifiser i nettleser at lasting < 2 sek
+- [ ] Bestem tab-struktur: Quarto `panel-tabset` vs. egne `.qmd`-filer
+- [ ] Small multiples grid via `Plot.plot` med `fy:` facet — én panel per hovedgruppe
+- [ ] Målgruppe-radio (Arbeidssøkere / Nedsatt)
+- [ ] Sortering: største hovedgruppe øverst-til-venstre, minste nederst
+- [ ] Grå base + grønn fremheving siste 12 mnd (Healy-stil)
+
+## Lukket — Fase 2 (Tab 1 Oversikt)
+
+- [x] `arbeidsmarkedstiltak.qmd` i app-roten med KPI-bokser, linjegraf, footer
+- [x] Brudd-perioder dempes som stiplet linje
+- [x] Lokal render + HTTP-test OK
 
 ## Lukket — Fase 1e (JSON-eksport)
 

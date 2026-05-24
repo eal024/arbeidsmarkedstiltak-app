@@ -4,6 +4,24 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 2: Tab 1 (Oversikt) — `arbeidsmarkedstiltak.qmd`
+
+**Gjort:**
+- Lagd `arbeidsmarkedstiltak.qmd` i app-roten: påstandstittel, 3 KPI-bokser, linjegraf med begge målgrupper, footer med datakilde og brudd-merknad
+- Påstandstittel beregnes dynamisk fra data ("Antallet personer på tiltak for nedsatt arbeidsevne har vokst med +27,1 % siden 2019")
+- KPI-bokser: total (april 2026, m/ endring fra forrige mnd), arbeidssøkere (siden 2019), nedsatt arbeidsevne (siden 2019)
+- Linjegraf: heldekkende for normale perioder, stiplet grå for brudd-perioden apr–jul 2025 (arbeidssøkere). Direkte endepunkts-etiketter, hover-tooltip på norsk
+- Lux-tema-koherent CSS: grønn aksent (#1a6b4a), skiferblå metadata (#5d6d7e), responsiv KPI-grid (1 kol på <768px)
+
+**Verifisert:**
+- `quarto render` kjører rent (en warning fjernet etter `{{< meta sist >}}` ble fjernet)
+- HTML 68 KB, libs 1,8 MB (mest Quarto-OJS-runtime). Plot.js + d3 inkludert.
+- Lokal HTTP-server bekrefter at HTML, oversikt.json og metadata.json serves med 200
+
+**Neste:** Fase 3 — Tab 2 (Hovedgruppe) small multiples. Vi må også bestemme tab-strukturen (Quarto tabset vs egne sider) før vi går videre.
+
+---
+
 ## 2026-05-24 — Fase 1e: JSON-eksport til data/web/
 
 **Gjort:**

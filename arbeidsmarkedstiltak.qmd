@@ -1,0 +1,255 @@
+---
+title: "Arbeidsmarkedstiltak i NAV"
+subtitle: "Tidsserier over deltakere på NAVs tiltak"
+format:
+  html:
+    page-layout: full
+    toc: false
+    grid:
+      body-width: 1100px
+    include-in-header:
+      text: |
+        <style>
+          .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin: 1.5rem 0 2rem;
+          }
+          @media (max-width: 768px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+          }
+          .kpi-box {
+            border-left: 3px solid #1a6b4a;
+            padding: 0.6rem 1rem;
+            background: #fdfdfd;
+          }
+          .kpi-label {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            margin-bottom: 0.25rem;
+          }
+          .kpi-value {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.1;
+          }
+          .kpi-delta {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            margin-top: 0.25rem;
+          }
+          .kpi-delta.opp  { color: #1a6b4a; }
+          .kpi-delta.ned  { color: #8b2a2a; }
+          .pastandstittel {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.35;
+            margin: 0.5rem 0 1rem;
+          }
+          .kildefooter {
+            font-size: 0.8rem;
+            color: #5d6d7e;
+            margin-top: 1.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #e2e5e7;
+          }
+        </style>
+---
+
+```{ojs}
+//| label: last-data
+//| echo: false
+oversikt = FileAttachment("data/web/oversikt.json").json()
+  .then(rows => rows.map(d => ({...d, periode: new Date(d.periode)})))
+metadata = FileAttachment("data/web/metadata.json").json()
+```
+
+```{ojs}
+//| label: avledede-tall
+//| echo: false
+siste_periode = d3.max(oversikt, d => d.periode)
+
+siste_per_maalgruppe = d3.rollup(
+  oversikt.filter(d => d.periode.getTime() === siste_periode.getTime()),
+  v => v[0].antall,
+  d => d.maalgruppe
+)
+
+forrige_per_maalgruppe = {
+  const forrige = d3.timeMonth.offset(siste_periode, -1);
+  return d3.rollup(
+    oversikt.filter(d => d.periode.getTime() === forrige.getTime()),
+    v => v[0].antall,
+    d => d.maalgruppe
+  );
+}
+
+start_per_maalgruppe = {
+  const start = d3.min(oversikt, d => d.periode);
+  return d3.rollup(
+    oversikt.filter(d => d.periode.getTime() === start.getTime()),
+    v => v[0].antall,
+    d => d.maalgruppe
+  );
+}
+
+totalt_naa     = d3.sum([...siste_per_maalgruppe.values()])
+totalt_forrige = d3.sum([...forrige_per_maalgruppe.values()])
+delta_mnd_pct  = (totalt_naa - totalt_forrige) / totalt_forrige * 100
+```
+
+```{ojs}
+//| label: kpi-bokser
+//| echo: false
+fmt_n   = d3.format(",.0f")
+fmt_pct = d3.format("+,.1f")
+fmt_mnd = d => d.toLocaleDateString("no-NO", { year: "numeric", month: "long" })
+
+html`
+<div class="pastandstittel">
+  Antallet personer på tiltak for nedsatt arbeidsevne har vokst med
+  ${fmt_pct((siste_per_maalgruppe.get("Nedsatt arbeidsevne") / start_per_maalgruppe.get("Nedsatt arbeidsevne") - 1) * 100)} %
+  siden 2019 — arbeidssøker-tiltakene svinger i takt med konjunkturen.
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-box">
+    <div class="kpi-label">Totalt på tiltak — ${fmt_mnd(siste_periode)}</div>
+    <div class="kpi-value">${fmt_n(totalt_naa).replace(/,/g, " ")}</div>
+    <div class="kpi-delta ${delta_mnd_pct >= 0 ? "opp" : "ned"}">
+      ${fmt_pct(delta_mnd_pct)} % fra forrige måned
+    </div>
+  </div>
+
+  <div class="kpi-box">
+    <div class="kpi-label">Arbeidssøkere</div>
+    <div class="kpi-value">${fmt_n(siste_per_maalgruppe.get("Arbeidssøkere")).replace(/,/g, " ")}</div>
+    <div class="kpi-delta">
+      ${fmt_pct((siste_per_maalgruppe.get("Arbeidssøkere") / start_per_maalgruppe.get("Arbeidssøkere") - 1) * 100)} %
+      siden januar 2019
+    </div>
+  </div>
+
+  <div class="kpi-box">
+    <div class="kpi-label">Nedsatt arbeidsevne</div>
+    <div class="kpi-value">${fmt_n(siste_per_maalgruppe.get("Nedsatt arbeidsevne")).replace(/,/g, " ")}</div>
+    <div class="kpi-delta opp">
+      ${fmt_pct((siste_per_maalgruppe.get("Nedsatt arbeidsevne") / start_per_maalgruppe.get("Nedsatt arbeidsevne") - 1) * 100)} %
+      siden januar 2019
+    </div>
+  </div>
+</div>
+`
+```
+
+```{ojs}
+//| label: hovedfigur
+//| echo: false
+// Brudd-perioder (apr–jul 2025) tegnes som dempet linje + merknad.
+// Vi splitter dataene i to: ikke-brudd og brudd, med separat stil.
+
+oversikt_normal = oversikt.filter(d => !d.brudd)
+oversikt_brudd  = oversikt.filter(d => d.brudd)
+
+// Endepunkts-etikett: siste punkt per målgruppe
+endepunkter = [...d3.group(oversikt, d => d.maalgruppe)]
+  .map(([m, rows]) => rows[rows.length - 1])
+
+Plot.plot({
+  marginLeft:   60,
+  marginRight:  170,
+  marginBottom: 40,
+  height: 420,
+  x: {
+    label:  null,
+    grid:   false,
+    type:   "time"
+  },
+  y: {
+    label:  "Antall deltakere",
+    grid:   true,
+    nice:   true,
+    domain: [0, d3.max(oversikt, d => d.antall) * 1.05]
+  },
+  color: {
+    domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+    range:  ["#2c3e50", "#1a6b4a"]
+  },
+  marks: [
+    Plot.ruleY([0], { stroke: "#9ca3a3" }),
+
+    // Hovedlinjene
+    Plot.line(oversikt_normal, {
+      x:           "periode",
+      y:           "antall",
+      stroke:      "maalgruppe",
+      strokeWidth: 2,
+      curve:       "monotone-x"
+    }),
+
+    // Brudd-perioder: stiplet linje for å vise at tallene ikke er
+    // sammenlignbare med pre-brudd
+    Plot.line(
+      oversikt.filter(d =>
+        d.maalgruppe === "Arbeidssøkere" &&
+        d.periode >= new Date(2025, 2, 1) &&
+        d.periode <= new Date(2025, 7, 1)
+      ),
+      {
+        x:                "periode",
+        y:                "antall",
+        stroke:           "#9ca3a3",
+        strokeWidth:      2,
+        strokeDasharray:  "4,4"
+      }
+    ),
+
+    // Direkte etiketter ved linjens slutt
+    Plot.text(endepunkter, {
+      x:           "periode",
+      y:           "antall",
+      text:        d => d.maalgruppe,
+      textAnchor:  "start",
+      dx:          8,
+      fill:        "maalgruppe",
+      fontWeight:  600,
+      fontSize:    12
+    }),
+
+    // Hover-tooltip
+    Plot.tip(
+      oversikt,
+      Plot.pointerX({
+        x:      "periode",
+        y:      "antall",
+        stroke: "maalgruppe",
+        title:  d =>
+          `${d.maalgruppe}\n` +
+          `${fmt_mnd(d.periode)}\n` +
+          `${fmt_n(d.antall).replace(/,/g, " ")} deltakere` +
+          (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
+      })
+    )
+  ]
+})
+```
+
+```{ojs}
+//| label: kildefooter
+//| echo: false
+html`
+<div class="kildefooter">
+  <strong>Kilde:</strong> NAV TILT-statistikk, månedlige tidsserier
+  (<a href="https://www.nav.no/arbeid/statistikk/arbeidsmarkedstiltak" target="_blank">nav.no</a>).
+  Data dekker ${fmt_mnd(d3.min(oversikt, d => d.periode))}–${fmt_mnd(siste_periode)}.
+  ${metadata.n_hovedgrupper} hovedgrupper og ${metadata.n_tiltakstyper} tiltakstyper.
+  <br>
+  <strong>Merknad:</strong> April–juli 2025 vises som stiplet for arbeidssøkere
+  fordi NAV la om arbeidssøkerregisteret i denne perioden; tallene er ikke
+  direkte sammenlignbare med tidligere måneder.
+</div>
+`
+```
