@@ -95,8 +95,29 @@ Lav prioritet / valgfritt:
 - **Startår v1: 2019.** Pre-2019 droppes; 2016–2018 har vi uansett kun årsgjennomsnitt for arbeidssøkere.
 - **Undertype-dekning: alle hovedgrupper, hele perioden 2019–2026.** Krever scraping av TILT110, 120, 140–180 fra NAV-arkivet for 2023–2025.
 
-## Konkret arbeid videre (Fase 1b)
+## Fase 1b — utført (2026-05-24)
 
-- [ ] Skript som scraper NAV-landingssiden og lister alle nedlastbare tidsserie-filer (TILT100, TILT110, …, TILT180) med titler + URL-er. Ikke last ned ennå — bare inventaroppdater.
-- [ ] Verifiser tilgjengelighet av TILT100 for 2024 og 2025 (årsfiler), og TILT110–180 som tidsserier 2023–2025.
-- [ ] Hvis noen TILT-tidsserier *ikke* finnes 2023–2025: alternativ plan er å aggregere månedlige snapshots (én fil per måned per hovedgruppe) — dyrere, men gjør jobben.
+`code/R/2026-05-24_00_last_ned.R` scraper landingssiden og arkiv-sidene for 2023, 2024, 2025, og laster ned alle TILT100–TILT180 månedlige tidsserier (idempotent — hopper over filer som finnes lokalt). Totalt 36 filer matchet, 36 lastet ned/verifisert.
+
+### Datadekning etter Fase 1b
+
+| Periode | Format | Filer (alle i `data/raw/nav_excel/tidsserie_alder/`) |
+|---|---|---|
+| jan 2019 – des 2022 | TILT030 (gammelt) | `2019.12_TILT030_…` til `202212_TILT030_…` (ark 4a/4b) |
+| jan 2023 – des 2023 | TILT100/110–180 | `202312_TILT100 …` + `202312_TILT110 …` … `202312_TILT180 …` |
+| jan 2024 – des 2024 | TILT100/110–180 | `202412_TILT100 …` … `202412_TILT180 …` |
+| jan 2025 – des 2025 | TILT100/110–180 | `202512_TILT100 …` … `202512_TILT180 …` |
+| jan 2026 – apr 2026 | TILT100/110–180 | `2026.04_TILT100 …` … `2026.04_TILT180 …` |
+
+### Kjente risikoer — flagges for Fase 1c
+
+- **Statistikkbrudd april–juli 2025:** NAV innførte nytt arbeidssøkerregister. Verdier kan være missing eller ikke-sammenlignbare i denne perioden. Må verifiseres ved parsing.
+- **Formatbrudd 2022→2023 (TILT030 → TILT100):** Undertype-strukturen endret seg. Mapping må bygges i Fase 1c.
+- **Dupliserte filer for 2023/2024/2025 TILT130:** Vi hadde gamle versjoner med understrek-navngivning fra tidligere kopi-inn fra `literature-almp/`. De nye NAV-genererte filene (med mellomrom og store bokstaver) lever side om side. Pipeline-koden i 1c bør deduplisere på (år, TILT-kode) og foretrekke ett mønster (forslag: nyeste filer med kanonisk NAV-navn).
+
+## Neste — Fase 1c
+
+- [ ] Utvid `01_parse_nav.R` til å håndtere både TILT030 (≤ 2022-12) og TILT100/110–180 (≥ 2023-01)
+- [ ] Bygg felles utdata-skjema `(maalgruppe, hovedgruppe, undertype, periode, antall, prikket)`
+- [ ] Mapping-CSV `tiltakskode_mapping.csv` — flagg koder som finnes i ett format men ikke det andre
+- [ ] Verifiser at april–juli 2025 er sammenhengende (eller dokumenter brudd)

@@ -1,18 +1,15 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 1b (datainnhenting)
+## Aktivt — Fase 1c (parsing)
 
-- [ ] Scrape NAV-landingssiden og list alle tilgjengelige TILT-tidsserie-filer 2019–2026 (titler + URL-er)
-- [ ] Verifiser tilgjengelighet av TILT100 for 2024 og 2025
-- [ ] Verifiser tilgjengelighet av TILT110, TILT120, TILT140–TILT180 som tidsserier 2023–2025
-- [ ] Hvis tidsserier mangler: fallback-plan med månedssnapshots
-- [ ] Skriv `00_last_ned.R` som henter alle identifiserte filer til `data/raw/nav_excel/`
-
-## Fase 1c–1e (parsing + JSON-eksport)
-
-- [ ] Utvid `01_parse_nav.R` — bryt på TILT030 (≤ 2022-12) vs TILT100/130-serien (≥ 2023-01)
-- [ ] Harmoniser til felles skjema `(tiltakskode, maalgruppe, periode, deltakere)`
+- [ ] Utvid `01_parse_nav.R` — bryt på TILT030 (≤ 2022-12) vs TILT100/110–180 (≥ 2023-01)
+- [ ] Harmoniser til felles skjema `(maalgruppe, hovedgruppe, undertype, periode, antall, prikket)`
 - [ ] Mapping-CSV for koder som finnes i ett format men ikke det andre — flagg som brutt linje i appen
+- [ ] Verifiser at april–juli 2025 ikke er brutt (NAV byttet arbeidssøkerregister da)
+- [ ] Dedupliser 2023/2024/2025 TILT130-filer (gamle understrek-navn vs nye NAV-navn)
+
+## Fase 1d–1e (aggregering + JSON-eksport)
+
 - [ ] `02_aggreger.R` — to tabeller: hovedgruppe-tidsserie + undertype-tidsserie, begge målgrupper
 - [ ] `03_eksporter_json.R` — skriv `oversikt.json`, `hovedgrupper.json`, `tiltakstyper.json` til `data/web/`
 

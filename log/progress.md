@@ -4,6 +4,22 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 1b: nedlasting av NAV TILT-tidsserier
+
+**Gjort:**
+- Skrevet `code/R/2026-05-24_00_last_ned.R` — scraper NAV-landingssiden + arkiv 2023/2024/2025 med `rvest`, identifiserer alle TILT100–180 månedlige tidsserie-filer, laster ned det som mangler. Idempotent.
+- Lastet ned 36 filer til `data/raw/nav_excel/tidsserie_alder/` (TILT100–180 × 4 år = 2023–2026, pluss eldre TILT030-filer som allerede lå der)
+- Komplett datadekning 2019-jan til 2026-apr nå sikret
+
+**Risikoer notert for Fase 1c:**
+- Statistikkbrudd april–juli 2025 (nytt arbeidssøkerregister hos NAV) — kan gi missing eller ikke-sammenlignbare verdier
+- Formatbrudd 2022→2023 (TILT030 → TILT100) krever mapping
+- Dupliserte TILT130-filer fra tidligere kopi-inn — pipeline må deduplisere
+
+**Neste:** Fase 1c — utvide `01_parse_nav.R` til å håndtere både gammelt og nytt format og produsere felles utdata-skjema.
+
+---
+
 ## 2026-05-24 — Fase 1a: inventar NAV TILT-filer
 
 **Gjort:**
