@@ -4,6 +4,21 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-25 — Øktslutt etter Fase 3
+
+**Tilstand:**
+- App live på https://eirikala.quarto.pub/along-the-way-in-time/posts/2026-05-24_arbeidsmarkedstiltak/
+- Tab 1 (Oversikt) og Tab 2 (Hovedgrupper) fungerer både lokalt og publisert
+- Pipeline (`00 → 01 → 02 → 03`) er komplett og kjørbar fra app-roten
+
+**Åpne beslutninger som neste økt må starte med:**
+- Tab 3 layout: stack-plot (sammensetning) vs small multiples (nivå per undertype)? Designplanen lener mot small multiples, men ikke låst
+- Skal vi vise budsjettkobling (kap. 634) i sidepanelet i Tab 3, eller utsette til senere?
+
+**Oppstartsprompt for neste økt:** se `notater/2026-05-25_oppstart_fase4.md`.
+
+---
+
 ## 2026-05-24 — Fase 3: Tab 2 (Hovedgrupper) + embed på homepage
 
 **Gjort:**
