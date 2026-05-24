@@ -1,18 +1,15 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 1d (aggregering)
-
-- [ ] `02_aggreger.R` — bygg de tre output-tabellene som matcher implementeringsplanen:
-      - oversikt: 2 målgrupper × periode (KPI + linjegraf for Tab 1)
-      - hovedgrupper: 6+6 hovedgrupper × periode (small multiples for Tab 2)
-      - tiltakstyper: flat per (målgruppe, hovedgruppe, undertype, periode) (Tab 3)
-- [ ] Vurder avledede felter: indeks (1 = referansemåned), glidende snitt
-- [ ] Bestem håndtering av april–juli 2025-bruddet (skjul, dempet farge, merknad-flagg?)
-
-## Fase 1e (JSON-eksport)
+## Aktivt — Fase 1e (JSON-eksport)
 
 - [ ] `03_eksporter_json.R` — skriv `oversikt.json`, `hovedgrupper.json`, `tiltakstyper.json` til `data/web/`
 - [ ] Sanity: hver fil < 500 KB
+
+## Lukket — Fase 1d (aggregering)
+
+- [x] `02_aggreger.R` — tre output-tabeller (oversikt/hovedgruppe/tiltakstype), 2 målgrupper, brudd-flagg apr–jul 2025
+- [x] Avledede felter (indeks, glidende snitt): utsatt — beregnes i OJS hvis nødvendig (Q4 sier absolutte tall)
+- [x] Brudd-håndtering: `brudd` boolean per rad — frontend velger demping/skjul senere
 
 ## Fase 2–6 (app + embed)
 

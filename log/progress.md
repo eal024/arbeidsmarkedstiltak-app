@@ -4,6 +4,30 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 1d: aggregering til tre app-tabeller
+
+**Gjort:**
+- `code/R/2026-05-24_02_aggreger.R` leser `hovedgruppe_tidsserie.rds` + `undertype_tidsserie.rds` og produserer tre output-tabeller, én per tab i appen
+- Filtrert ut "Andre"-målgruppen (kun Arbeidssøkere + Nedsatt arbeidsevne)
+- Lagt til `brudd`-flagg for apr–jul 2025 (Arbeidssøkere) — nytt arbeidssøkerregister hos NAV, frontend håndterer demping/skjul senere
+- Sanity-sjekk: oversikt = sum av hovedgrupper for alle 176 rader (0 avvik)
+
+**Resultat (data/clean/parsed/):**
+- `oversikt_aggregert.{rds,csv}` — 176 rader (2 målgrupper × 88 perioder), 6 KB
+- `hovedgruppe_aggregert.{rds,csv}` — 1320 rader (Arbeidssøkere 6 hovedgrupper, Nedsatt arbeidsevne 9), ~50 KB
+- `tiltakstype_aggregert.{rds,csv}` — 5140 rader (80 unike serier), ~280 KB
+
+Mars 2026-totaler: 12 496 arbeidssøkere + 66 375 nedsatt arbeidsevne (matcher CLAUDE.md).
+
+**Beslutninger som ble løst av designplanen (ingen ekstra avklaring nødvendig):**
+- Q3: format-bruddet 2023 skjult (allerede harmonisert av parser)
+- Q4: absolutte tall, ingen indeks
+- Indeks/glidende snitt: ikke nå — kan beregnes i OJS hvis nødvendig
+
+**Neste:** Fase 1e — `03_eksporter_json.R` skriver `data/web/{oversikt,hovedgrupper,tiltakstyper}.json` (< 500 KB per fil).
+
+---
+
 ## 2026-05-24 — Fase 1c: parser for begge formater (TILT030 + TILT100/110–180)
 
 **Gjort:**
