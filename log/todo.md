@@ -1,17 +1,18 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 1c (parsing)
+## Aktivt — Fase 1d (aggregering)
 
-- [ ] Utvid `01_parse_nav.R` — bryt på TILT030 (≤ 2022-12) vs TILT100/110–180 (≥ 2023-01)
-- [ ] Harmoniser til felles skjema `(maalgruppe, hovedgruppe, undertype, periode, antall, prikket)`
-- [ ] Mapping-CSV for koder som finnes i ett format men ikke det andre — flagg som brutt linje i appen
-- [ ] Verifiser at april–juli 2025 ikke er brutt (NAV byttet arbeidssøkerregister da)
-- [ ] Dedupliser 2023/2024/2025 TILT130-filer (gamle understrek-navn vs nye NAV-navn)
+- [ ] `02_aggreger.R` — bygg de tre output-tabellene som matcher implementeringsplanen:
+      - oversikt: 2 målgrupper × periode (KPI + linjegraf for Tab 1)
+      - hovedgrupper: 6+6 hovedgrupper × periode (small multiples for Tab 2)
+      - tiltakstyper: flat per (målgruppe, hovedgruppe, undertype, periode) (Tab 3)
+- [ ] Vurder avledede felter: indeks (1 = referansemåned), glidende snitt
+- [ ] Bestem håndtering av april–juli 2025-bruddet (skjul, dempet farge, merknad-flagg?)
 
-## Fase 1d–1e (aggregering + JSON-eksport)
+## Fase 1e (JSON-eksport)
 
-- [ ] `02_aggreger.R` — to tabeller: hovedgruppe-tidsserie + undertype-tidsserie, begge målgrupper
 - [ ] `03_eksporter_json.R` — skriv `oversikt.json`, `hovedgrupper.json`, `tiltakstyper.json` til `data/web/`
+- [ ] Sanity: hver fil < 500 KB
 
 ## Fase 2–6 (app + embed)
 

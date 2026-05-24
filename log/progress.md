@@ -4,6 +4,21 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 1c: parser for begge formater (TILT030 + TILT100/110–180)
+
+**Gjort:**
+- `code/R/2026-05-24_01_parse_nav.R` håndterer begge formater og slår sammen til ett long-format-skjema `(maalgruppe, hovedgruppe, undertype, periode, antall, prikket)`
+- **Nytt format (≥ 2023):** TILT100 → hovedgruppe-tidsserie, TILT110–180 → undertype-tidsserie. Per fil parses tre målgruppe-blokker (Arbeidssøkere, Nedsatt arbeidsevne, Andre)
+- **Gammelt format (2019–2022):** TILT030 ark 4a/4b/4c parses; alder-blokker aggregeres opp til måned-nivå. Prikket-flagg propageres
+- TILT180-undertyper splittes mellom hovedgruppene "Jobbskaping og egenetablering" og "Tilrettelegging"
+- Dedup på (maalgruppe, hovedgruppe, undertype, periode) hvis flere filer dekker samme tidspunkt
+
+**Resultat:** 2012 hovedgruppe-rader + 7476 undertype-rader. Periode 2019-jan – 2026-apr, sammenhengende. Konsistens-avvik 3.1 % (maks 7 deltakere; alle knyttet til prikkede celler).
+
+**Neste:** Fase 1d — `02_aggreger.R` som lager to JSON-klare tabeller (hovedgruppe og undertype) med ev. avledede felter (indeks, glidende snitt, kategorisering).
+
+---
+
 ## 2026-05-24 — Fase 1b: nedlasting av NAV TILT-tidsserier
 
 **Gjort:**
