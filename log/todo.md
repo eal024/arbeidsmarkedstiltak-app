@@ -1,9 +1,18 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 1e (JSON-eksport)
+## Aktivt — Fase 2 (Tab 1 Oversikt)
 
-- [ ] `03_eksporter_json.R` — skriv `oversikt.json`, `hovedgrupper.json`, `tiltakstyper.json` til `data/web/`
-- [ ] Sanity: hver fil < 500 KB
+- [ ] `arbeidsmarkedstiltak.qmd` i app-roten — Quarto-side med OJS-celler
+- [ ] OJS fetcher `data/web/oversikt.json` + `metadata.json`
+- [ ] Påstandstittel + 3 KPI-bokser (deltakere arbeidssøkere, nedsatt, total)
+- [ ] Plot.js-linje: 2 målgrupper, hele tidsspennet 2019–2026, brudd-perioder dempes
+- [ ] Datakilde-footer (NAV TILT, sist oppdatert fra metadata)
+- [ ] Verifiser i nettleser at lasting < 2 sek
+
+## Lukket — Fase 1e (JSON-eksport)
+
+- [x] `03_eksporter_json.R` — skriv JSON til `data/web/`
+- [x] Sanity: hver fil < 500 KB (oppnådd ved å splitte tiltakstyper per målgruppe + drope prikket-felt)
 
 ## Lukket — Fase 1d (aggregering)
 

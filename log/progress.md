@@ -4,6 +4,28 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 1e: JSON-eksport til data/web/
+
+**Gjort:**
+- `code/R/2026-05-24_03_eksporter_json.R` leser de tre aggregerte RDS-ene og skriver JSON for OJS-konsum
+- Long-format (array av objekter), ISO-datoer, compact (ingen pretty-printing) for å holde filstørrelse nede
+- `tiltakstyper.json` ville blitt 852 KB samlet → splittet per målgruppe (kaskaderer i Tab 3 uansett)
+- Droppet `prikket`-feltet fra JSON (kun brukt internt foreløpig, ikke i frontend); behold i RDS for senere
+- Lagt til `metadata.json` med periode-spenn, antall serier, generert-timestamp
+
+**Filer i data/web/:**
+- `oversikt.json` — 14.9 KB (176 rader)
+- `hovedgrupper.json` — 154 KB (1320 rader)
+- `tiltakstyper_arbeidssokere.json` — 297 KB (2044 rader)
+- `tiltakstyper_nedsatt.json` — 476 KB (3096 rader)
+- `metadata.json` — < 1 KB
+
+Alle under 500 KB. Brudd-flagget verifisert (4 rader: arbeidssøkere apr-jul 2025).
+
+**Neste:** Fase 2 — Tab 1 (Oversikt): `arbeidsmarkedstiltak.qmd` i app-roten med OJS-fetcher, KPI-bokser og en linjegraf for de to målgruppene.
+
+---
+
 ## 2026-05-24 — Fase 1d: aggregering til tre app-tabeller
 
 **Gjort:**
