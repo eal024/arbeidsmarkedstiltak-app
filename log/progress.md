@@ -4,6 +4,21 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-24 — Fase 1a: inventar NAV TILT-filer
+
+**Gjort:**
+- Kartlagt alt i `data/raw/nav_excel/` — månedlige tidsserier 2019–2023 (TILT030 + TILT100), Opplæring-tidsserie 2023–apr 2026 (TILT130), månedssnapshots for mars 2026
+- Identifisert gap: TILT100 mangler for 2024 og 2025; TILT110/120/140–180 mangler som tidsserier 2023–2025 (kun snapshot for mars 2026)
+- Notat: `notater/2026-05-24_inventar_nav_tilt.md`
+
+**Beslutninger:**
+- Startår v1: **2019** (pre-2019 har vi kun årsgjennomsnitt for arbeidssøkere)
+- Undertype-dekning: **alle hovedgrupper, hele perioden 2019–2026** — krever scraping av historiske TILT-filer fra NAV
+
+**Neste:** Fase 1b — scrape NAV-landingssiden og kartlegge nedlastbare tidsserie-filer (titler + URL-er) før vi laster ned.
+
+---
+
 ## 2026-05-24 — Fase 0 fullført, stack byttet til Quarto + OJS + Plot.js
 
 **Gjort:**
