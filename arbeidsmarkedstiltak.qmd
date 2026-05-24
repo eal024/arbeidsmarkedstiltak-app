@@ -70,31 +70,25 @@ metadata = FileAttachment("data/web/metadata.json").json()
 ```{ojs}
 //| label: avledede-tall
 //| echo: false
-siste_periode = d3.max(oversikt, d => d.periode)
+// Sorterte unike perioder — robust mot tz-forskyvninger (JSON-datoer parses
+// som UTC midnight, mens d3.timeMonth.offset bruker lokal tid)
+unike_perioder = [...new Set(oversikt.map(d => d.periode.getTime()))]
+  .sort((a, b) => a - b)
+  .map(t => new Date(t))
 
-siste_per_maalgruppe = d3.rollup(
-  oversikt.filter(d => d.periode.getTime() === siste_periode.getTime()),
+siste_periode   = unike_perioder[unike_perioder.length - 1]
+forrige_periode = unike_perioder[unike_perioder.length - 2]
+start_periode   = unike_perioder[0]
+
+sum_per_maalgruppe = periode => d3.rollup(
+  oversikt.filter(d => d.periode.getTime() === periode.getTime()),
   v => v[0].antall,
   d => d.maalgruppe
 )
 
-forrige_per_maalgruppe = {
-  const forrige = d3.timeMonth.offset(siste_periode, -1);
-  return d3.rollup(
-    oversikt.filter(d => d.periode.getTime() === forrige.getTime()),
-    v => v[0].antall,
-    d => d.maalgruppe
-  );
-}
-
-start_per_maalgruppe = {
-  const start = d3.min(oversikt, d => d.periode);
-  return d3.rollup(
-    oversikt.filter(d => d.periode.getTime() === start.getTime()),
-    v => v[0].antall,
-    d => d.maalgruppe
-  );
-}
+siste_per_maalgruppe   = sum_per_maalgruppe(siste_periode)
+forrige_per_maalgruppe = sum_per_maalgruppe(forrige_periode)
+start_per_maalgruppe   = sum_per_maalgruppe(start_periode)
 
 totalt_naa     = d3.sum([...siste_per_maalgruppe.values()])
 totalt_forrige = d3.sum([...forrige_per_maalgruppe.values()])
@@ -148,11 +142,23 @@ html`
 ```{ojs}
 //| label: hovedfigur
 //| echo: false
-// Brudd-perioder (apr–jul 2025) tegnes som dempet linje + merknad.
-// Vi splitter dataene i to: ikke-brudd og brudd, med separat stil.
+// Brudd-perioder (apr–jul 2025) tegnes som dempet stiplet linje for
+// arbeidssøkere. Inkluderer ett punkt på hver side (mars + august 2025)
+// så den stiplete delen kobler til de heldekkende segmentene.
 
-oversikt_normal = oversikt.filter(d => !d.brudd)
-oversikt_brudd  = oversikt.filter(d => d.brudd)
+brudd_periode_min = d3.min(oversikt.filter(d => d.brudd), d => d.periode)
+brudd_periode_max = d3.max(oversikt.filter(d => d.brudd), d => d.periode)
+bridge_start = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brudd_periode_min.getTime()) - 1]
+bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brudd_periode_max.getTime()) + 1]
+
+oversikt_normal = oversikt.filter(d =>
+  d.maalgruppe !== "Arbeidssøkere" || !d.brudd
+)
+oversikt_brudd = oversikt.filter(d =>
+  d.maalgruppe === "Arbeidssøkere" &&
+  d.periode.getTime() >= bridge_start.getTime() &&
+  d.periode.getTime() <= bridge_slutt.getTime()
+)
 
 // Endepunkts-etikett: siste punkt per målgruppe
 endepunkter = [...d3.group(oversikt, d => d.maalgruppe)]
@@ -169,10 +175,11 @@ Plot.plot({
     type:   "time"
   },
   y: {
-    label:  "Antall deltakere",
-    grid:   true,
-    nice:   true,
-    domain: [0, d3.max(oversikt, d => d.antall) * 1.05]
+    label:      "Antall deltakere",
+    grid:       true,
+    nice:       true,
+    domain:     [0, d3.max(oversikt, d => d.antall) * 1.05],
+    tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
   },
   color: {
     domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
@@ -192,20 +199,13 @@ Plot.plot({
 
     // Brudd-perioder: stiplet linje for å vise at tallene ikke er
     // sammenlignbare med pre-brudd
-    Plot.line(
-      oversikt.filter(d =>
-        d.maalgruppe === "Arbeidssøkere" &&
-        d.periode >= new Date(2025, 2, 1) &&
-        d.periode <= new Date(2025, 7, 1)
-      ),
-      {
-        x:                "periode",
-        y:                "antall",
-        stroke:           "#9ca3a3",
-        strokeWidth:      2,
-        strokeDasharray:  "4,4"
-      }
-    ),
+    Plot.line(oversikt_brudd, {
+      x:                "periode",
+      y:                "antall",
+      stroke:           "#9ca3a3",
+      strokeWidth:      2,
+      strokeDasharray:  "4,4"
+    }),
 
     // Direkte etiketter ved linjens slutt
     Plot.text(endepunkter, {
