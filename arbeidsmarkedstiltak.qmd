@@ -77,7 +77,8 @@ format:
             letter-spacing: 0.05em;
             margin: 0 0 0.25rem;
           }
-          .tab1-figurer svg { max-width: 100%; height: auto; }
+          .tab1-figurer > div { min-width: 0; }
+          .tab1-figurer svg { width: 100%; height: auto; display: block; }
           @media (max-width: 900px) {
             .tab1-figurer { grid-template-columns: 1fr; }
           }
@@ -326,9 +327,12 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
     ]
   });
 
+  // Aspect ratio (420/333 = 1.26) er valgt så zoom-figuren får samme høyde
+  // som hovedfiguren (680/360 = 1.89) etter at begge er skalert til sine
+  // 3fr/2fr-celler — 1.89 / 1.26 = 1.5 matcher 3:2-forholdet.
   const zoomfigur = Plot.plot({
     width:        420,
-    height:       360,
+    height:       333,
     marginLeft:   55,
     marginRight:  140,
     marginBottom: 30,
