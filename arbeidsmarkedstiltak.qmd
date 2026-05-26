@@ -355,7 +355,13 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
         x: "periode", y: "antall", text: d => d.maalgruppe,
         textAnchor: "start", dx: 8, fill: "maalgruppe",
         fontWeight: 600, fontSize: 12
-      })
+      }),
+      Plot.tip(data_24, Plot.pointerX({
+        x: "periode", y: "antall", stroke: "maalgruppe",
+        title: d =>
+          `${d.maalgruppe}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere` +
+          (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
+      }))
     ]
   });
 
