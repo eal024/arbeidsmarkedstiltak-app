@@ -10,18 +10,22 @@ format:
     include-in-header:
       text: |
         <style>
+          /* Felles innholdsbredde matcher de to figurene + gap (2×500 + 2rem)
+             — slik at KPI-rader og figurer er i venstrejustering med hverandre */
           .kpi-overskrift {
             font-size: 0.85rem;
             color: #5d6d7e;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            margin: 1.5rem 0 0.5rem;
+            margin: 1.5rem auto 0.5rem;
+            max-width: 1032px;
           }
           .kpi-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.25rem;
-            margin: 0 0 2rem;
+            margin: 0 auto 2rem;
+            max-width: 1032px;
           }
           @media (max-width: 768px) {
             .kpi-grid { grid-template-columns: 1fr; }
@@ -66,9 +70,10 @@ format:
           .tab1-figurer {
             display: grid;
             grid-template-columns: auto auto;
-            justify-content: center;
+            justify-content: space-between;
             gap: 2rem;
-            margin-top: 1rem;
+            margin: 1rem auto 0;
+            max-width: 1032px;
             align-items: start;
           }
           .tab1-figurer .figur-tittel {
