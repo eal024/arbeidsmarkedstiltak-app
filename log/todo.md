@@ -1,10 +1,9 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — publisering Fase 4
+## Aktivt
 
-- [ ] Kopier `arbeidsmarkedstiltak.qmd` + `data/web/*` til `homepage/posts/2026-05-24_arbeidsmarkedstiltak/`
-- [ ] Publiser: `cd ~/Documents/homepage && quarto publish quarto-pub --no-prompt --no-browser`
 - [ ] Vurder å legge appen i navbar (Q8)
+- [ ] Lag månedlig oppdateringsskript `update.sh` (kjør 00→03 og kopier til homepage)
 
 ## Mulig polish (utsatt)
 

@@ -34,6 +34,21 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-26 — Publisert Fase 4 til homepage
+
+**Gjort:**
+- Kopiert `arbeidsmarkedstiltak.qmd` → `homepage/posts/2026-05-24_arbeidsmarkedstiltak/index.qmd` (la tilbake `date`, `description`, `categories` i frontmatter)
+- Kopiert `data/web/*.json` til samme post-mappe
+- Render i homepage-repo OK
+- Lokal verifisering via playwright: 3 tabs, 10 paneler i Tab 3 (default Nedsatt/Oppfølging), 2 utfasede markert i grå, CSV OK, 0 feil
+- `quarto publish quarto-pub --no-prompt --no-browser` → live på https://eirikala.quarto.pub/along-the-way-in-time/posts/2026-05-24_arbeidsmarkedstiltak/
+- Live-verifisering OK: 3 tabs, 10 paneler, 2 utfasede, CSV OK, 0 errors, 0 failed requests
+- Commit i homepage: `0810083`
+
+**Neste:** Mulig: legge appen i navbar; lage `update.sh` for månedlig oppdatering; tick-granularitet-polish for små paneler i Tab 2/3.
+
+---
+
 ## 2026-05-25 — Øktslutt etter Fase 3
 
 **Tilstand:**
