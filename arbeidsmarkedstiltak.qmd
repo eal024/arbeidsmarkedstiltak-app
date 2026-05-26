@@ -65,8 +65,9 @@ format:
           }
           .tab1-figurer {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
+            grid-template-columns: auto auto;
+            justify-content: center;
+            gap: 2rem;
             margin-top: 1rem;
             align-items: start;
           }
@@ -300,7 +301,7 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
     width:        500,
     height:       280,
     marginLeft:   55,
-    marginRight:  130,
+    marginRight:  145,
     marginBottom: 35,
     x:     { label: null, type: "time" },
     y:     y_full,
@@ -335,7 +336,7 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
     width:        500,
     height:       280,
     marginLeft:   55,
-    marginRight:  130,
+    marginRight:  145,
     marginBottom: 35,
     x:     { label: null, type: "time", ticks: 4 },
     y:     { ...y_full, label: null },
