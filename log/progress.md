@@ -4,6 +4,36 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-26 — Fase 4: Tab 3 (Tiltakstyper) med small multiples + CSV
+
+**Gjort:**
+- Lagt til Tab 3 i `arbeidsmarkedstiltak.qmd` med kaskaderende dropdown (målgruppe radio → hovedgruppe select)
+- Reactive `FileAttachment` på målgruppe gir lazy-loading av `tiltakstyper_arbeidssokere.json` / `tiltakstyper_nedsatt.json`
+- Small multiples i 2-kolonne CSS-grid (gjenbruker `.hg-grid`-stilen fra Tab 2). Sortering: aktive først (siste verdi descending), utfasede sist (max historisk)
+- Utfasede tiltak (uten rad i siste globale periode — f.eks. *Resultatbasert finansiering* avsluttet 2022, *Utvidet oppfølging i NAV* avsluttet 2023) markert med grå verdi i panel-tittelen
+- Brudd-håndtering per panel: stiplete linjer for arbeidssøker-undertyper apr–jul 2025 (samme bridge-logikk som Tab 1)
+- CSV-eksport: Blob URL via `URL.createObjectURL`, download-attribute med æøå-renset filnavn
+
+**Verifisert via playwright (lokal HTTP-server):**
+- 3 tabs (Oversikt, Hovedgrupper, Tiltakstyper)
+- 10 paneler for Nedsatt/Oppfølging (inkl. 2 utfasede med grå verdi)
+- 16 paneler for Nedsatt/Opplæring
+- Bytte målgruppe → ny JSON loades, ny hovedgruppe-liste
+- 7 stiplete brudd-linjer for Arbeidssøkere/Oppfølging (matcher 7 undertyper med brudd)
+- 0 errors / 0 warnings / 0 failed requests
+
+**Designbeslutninger:**
+- Stack-plot vs small multiples → small multiples (designplan-anbefaling — ærligere nivå-sammenligning)
+- Budsjettkobling (kap. 634) → utsatt til senere
+- Utfasede tiltak: vises i sortert rekkefølge etter aktive, ikke skjult (gir historisk kontekst — "Utvidet oppfølging i NAV" hadde 4 352 på topp og er relevant)
+
+**Observert polish-issue (utsatt):**
+- Plot.js velger 3-måneders ticks i stedet for år for små paneler — gjelder også Tab 2. Lagt i todo.
+
+**Neste:** Publisere — kopiere qmd + data/web til homepage og kjøre `quarto publish quarto-pub`.
+
+---
+
 ## 2026-05-25 — Øktslutt etter Fase 3
 
 **Tilstand:**

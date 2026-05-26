@@ -1,17 +1,26 @@
 # TODO — arbeidsmarkedstiltak-app
 
-## Aktivt — Fase 4 (Tab 3 Tiltakstype)
+## Aktivt — publisering Fase 4
 
-- [ ] Kaskaderende dropdown: målgruppe → hovedgruppe → undertyper
-- [ ] Last `tiltakstyper_arbeidssokere.json` eller `tiltakstyper_nedsatt.json` etter valg
-- [ ] Stack-plot eller small multiples av undertyper (vurder)
-- [ ] CSV-eksport (Inputs.button + Blob)
-- [ ] Brudd-håndtering også for arbeidssøker-undertyper
+- [ ] Kopier `arbeidsmarkedstiltak.qmd` + `data/web/*` til `homepage/posts/2026-05-24_arbeidsmarkedstiltak/`
+- [ ] Publiser: `cd ~/Documents/homepage && quarto publish quarto-pub --no-prompt --no-browser`
+- [ ] Vurder å legge appen i navbar (Q8)
 
-## Pågående — publisering
+## Mulig polish (utsatt)
 
-- [ ] Publiser homepage: `cd ~/Documents/homepage && quarto publish quarto-pub`
-- [ ] Vurder å legge appen i navbar (Q8) når Tab 3 er ferdig
+- [ ] Tick-granularitet på små-paneler: enkelte Plot.plot-paneler i Tab 2 og Tab 3 viser 3-måneders ticks i stedet for år (Plot velger auto basert på bredde). Vurder eksplisitt `ticks: 4` eller `interval: d3.timeYear`.
+- [ ] Stack-plot som alternativ visning i Tab 3 (toggle radio)
+- [ ] Budsjettkobling (kap. 634) i sidepanel for valgt undertype
+
+## Lukket — Fase 4 (Tab 3 Tiltakstype)
+
+- [x] Kaskaderende dropdown: målgruppe (radio) → hovedgruppe (select)
+- [x] Lazy-load `tiltakstyper_arbeidssokere.json` / `tiltakstyper_nedsatt.json` via reactive `FileAttachment` på målgruppe-valg
+- [x] Small multiples (valgt over stack — designplan-anbefaling)
+- [x] Sortering: aktive først (siste verdi descending), utfasede sist (max historisk)
+- [x] Utfasede tiltak markert med grå verdi i tittelen
+- [x] CSV-eksport via Blob + download-lenke (æøå-renset filnavn)
+- [x] Brudd-håndtering: stiplet linje apr–jul 2025 for arbeidssøker-undertyper
 
 ## Lukket — Fase 3 (Tab 2 Hovedgruppe)
 

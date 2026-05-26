@@ -81,6 +81,32 @@ format:
             color: #1a6b4a;
             font-variant-numeric: tabular-nums;
           }
+          .hg-tittel .hg-verdi.utfaset {
+            color: #9ca3a3;
+            font-weight: 400;
+          }
+          .tt-velgere {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-end;
+            margin: 1rem 0 0.5rem;
+          }
+          .tt-velgere > * { flex: 0 0 auto; }
+          .tt-csv {
+            margin-left: auto;
+            font-size: 0.85rem;
+          }
+          .tt-csv a {
+            color: #1a6b4a;
+            text-decoration: none;
+            border-bottom: 1px solid #1a6b4a;
+          }
+          .tt-meta {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            margin: 0.25rem 0 0.75rem;
+          }
         </style>
 ---
 
@@ -361,6 +387,230 @@ htl.html`
               `${hg}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere`
           }))
         ]
+      })}
+    </div>`;
+  })}
+</div>
+`
+```
+
+## Tiltakstyper
+
+```{ojs}
+//| label: tt-velgere
+//| echo: false
+viewof tt_maalgruppe = Inputs.radio(
+  ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+  { label: "Målgruppe:", value: "Nedsatt arbeidsevne" }
+)
+```
+
+```{ojs}
+//| label: tt-data
+//| echo: false
+// Lazy-load: fil hentes på nytt når målgruppe-valg endres
+tiltakstyper = {
+  const fil = tt_maalgruppe === "Arbeidssøkere"
+    ? FileAttachment("data/web/tiltakstyper_arbeidssokere.json")
+    : FileAttachment("data/web/tiltakstyper_nedsatt.json");
+  const rows = await fil.json();
+  return rows.map(d => ({...d, periode: new Date(d.periode)}));
+}
+
+// Hovedgrupper sortert etter siste verdi (størst først) — som default-valg
+tt_hovedgrupper_sortert = {
+  const siste = unike_perioder[unike_perioder.length - 1];
+  const sum = d3.rollup(
+    tiltakstyper.filter(d => d.periode.getTime() === siste.getTime()),
+    v => d3.sum(v, r => r.antall),
+    d => d.hovedgruppe
+  );
+  return [...sum.entries()]
+    .sort((a, b) => d3.descending(a[1], b[1]))
+    .map(([hg]) => hg);
+}
+```
+
+```{ojs}
+//| label: tt-hg-velger
+//| echo: false
+viewof tt_hovedgruppe = Inputs.select(
+  tt_hovedgrupper_sortert,
+  { label: "Hovedgruppe:", value: tt_hovedgrupper_sortert[0] }
+)
+```
+
+```{ojs}
+//| label: tt-undertype-utvalg
+//| echo: false
+tt_filtrert = tiltakstyper.filter(d => d.hovedgruppe === tt_hovedgruppe)
+
+// Undertyper: aktive først (sortert etter siste verdi), utfasede sist
+// (sortert etter historisk max). En undertype regnes som utfaset hvis den
+// mangler i siste globale periode — f.eks. "Utvidet oppfølging i NAV"
+// (avsluttet 2023) eller "Resultatbasert finansiering" (avsluttet 2022).
+tt_undertyper_sortert = {
+  const alle_ut  = [...new Set(tt_filtrert.map(d => d.undertype))];
+  const siste    = unike_perioder[unike_perioder.length - 1];
+  const verdi_siste = d3.rollup(
+    tt_filtrert.filter(d => d.periode.getTime() === siste.getTime() && d.antall != null),
+    v => v[0].antall,
+    d => d.undertype
+  );
+  const max_hist = d3.rollup(
+    tt_filtrert,
+    v => d3.max(v, d => d.antall),
+    d => d.undertype
+  );
+  const aktive   = alle_ut.filter(ut => verdi_siste.has(ut))
+    .sort((a, b) => d3.descending(verdi_siste.get(a), verdi_siste.get(b)));
+  const utfasede = alle_ut.filter(ut => !verdi_siste.has(ut))
+    .sort((a, b) => d3.descending(max_hist.get(a), max_hist.get(b)));
+  return [...aktive, ...utfasede];
+}
+
+tt_siste_12 = {
+  const cutoff = unike_perioder[unike_perioder.length - 12];
+  return tt_filtrert.filter(d => d.periode.getTime() >= cutoff.getTime());
+}
+
+// Brudd-håndtering for arbeidssøker-undertyper (apr–jul 2025).
+// Bridge-punkt på hver side så stiplet del kobler til heldekkende segmenter.
+tt_brudd_rader = tt_filtrert.filter(d => d.brudd)
+tt_har_brudd = tt_brudd_rader.length > 0
+
+tt_brudd_min = tt_har_brudd
+  ? d3.min(tt_brudd_rader, d => d.periode)
+  : null
+tt_brudd_max = tt_har_brudd
+  ? d3.max(tt_brudd_rader, d => d.periode)
+  : null
+tt_bridge_start = tt_har_brudd
+  ? unike_perioder[unike_perioder.findIndex(p => p.getTime() === tt_brudd_min.getTime()) - 1]
+  : null
+tt_bridge_slutt = tt_har_brudd
+  ? unike_perioder[unike_perioder.findIndex(p => p.getTime() === tt_brudd_max.getTime()) + 1]
+  : null
+```
+
+```{ojs}
+//| label: tt-csv-eksport
+//| echo: false
+// CSV-eksport av valgt utvalg (én hovedgruppe × alle undertyper × hele perioden)
+tt_csv_blob = {
+  const header = "maalgruppe,hovedgruppe,undertype,periode,antall,brudd\n";
+  const linjer = tt_filtrert.map(d =>
+    [
+      `"${d.maalgruppe}"`,
+      `"${d.hovedgruppe}"`,
+      `"${d.undertype}"`,
+      d.periode.toISOString().slice(0, 10),
+      d.antall ?? "",
+      d.brudd
+    ].join(",")
+  );
+  return new Blob([header + linjer.join("\n") + "\n"], { type: "text/csv" });
+}
+
+tt_csv_url = URL.createObjectURL(tt_csv_blob)
+tt_csv_filnavn = `arbeidsmarkedstiltak_${tt_maalgruppe.toLowerCase().replace(/\s+/g, "_").replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}_${tt_hovedgruppe.toLowerCase().replace(/\s+/g, "_").replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}.csv`
+```
+
+```{ojs}
+//| label: tt-meta
+//| echo: false
+htl.html`
+<div class="tt-meta">
+  ${tt_undertyper_sortert.length} undertyper i hovedgruppen
+  «${tt_hovedgruppe}» — målgruppe: ${tt_maalgruppe.toLowerCase()}.
+  <span class="tt-csv">
+    <a href="${tt_csv_url}" download="${tt_csv_filnavn}">Last ned CSV ↓</a>
+  </span>
+</div>
+`
+```
+
+```{ojs}
+//| label: tt-grid
+//| echo: false
+htl.html`
+<div class="hg-grid">
+  ${tt_undertyper_sortert.map(ut => {
+    const data        = tt_filtrert.filter(d => d.undertype === ut);
+    const data_siste  = tt_siste_12.filter(d => d.undertype === ut);
+    // For utfasede tiltak er siste rad ofte null (prikket) — vis siste
+    // ikke-null verdi i stedet, og grå farge som signal.
+    const data_med_verdi = data.filter(d => d.antall != null);
+    const siste_rad   = data_med_verdi[data_med_verdi.length - 1];
+    const siste_verdi = siste_rad?.antall ?? 0;
+    const siste_globale = unike_perioder[unike_perioder.length - 1];
+    const er_aktiv    = siste_rad
+      ? siste_rad.periode.getTime() === siste_globale.getTime()
+      : false;
+
+    // Brudd-segment for denne undertypen (kun arbeidssøkere)
+    const data_brudd = tt_har_brudd
+      ? data.filter(d =>
+          d.periode.getTime() >= tt_bridge_start.getTime() &&
+          d.periode.getTime() <= tt_bridge_slutt.getTime()
+        )
+      : [];
+    const data_normal = tt_har_brudd
+      ? data.filter(d => !d.brudd)
+      : data;
+    const data_siste_normal = tt_har_brudd
+      ? data_siste.filter(d => !d.brudd)
+      : data_siste;
+
+    return htl.html`<div class="hg-panel">
+      <div class="hg-tittel">
+        <span>${ut}</span>
+        <span class="${er_aktiv ? "hg-verdi" : "hg-verdi utfaset"}">${fmt_int(siste_verdi)}</span>
+      </div>
+      ${Plot.plot({
+        height:       110,
+        marginLeft:   45,
+        marginRight:  12,
+        marginTop:    8,
+        marginBottom: 22,
+        x: { label: null, type: "time" },
+        y: {
+          label:      null,
+          grid:       true,
+          nice:       true,
+          tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
+        },
+        marks: [
+          Plot.ruleY([0], { stroke: "#9ca3a3" }),
+          Plot.line(data_normal, {
+            x:           "periode",
+            y:           "antall",
+            stroke:      "#9ca3a3",
+            strokeWidth: 1.5,
+            curve:       "monotone-x"
+          }),
+          data_brudd.length > 0 ? Plot.line(data_brudd, {
+            x:                "periode",
+            y:                "antall",
+            stroke:           "#9ca3a3",
+            strokeWidth:      1.5,
+            strokeDasharray:  "3,3"
+          }) : null,
+          Plot.line(data_siste_normal, {
+            x:           "periode",
+            y:           "antall",
+            stroke:      "#1a6b4a",
+            strokeWidth: 2,
+            curve:       "monotone-x"
+          }),
+          Plot.tip(data, Plot.pointerX({
+            x:     "periode",
+            y:     "antall",
+            title: d =>
+              `${ut}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere` +
+              (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
+          }))
+        ].filter(m => m !== null)
       })}
     </div>`;
   })}
