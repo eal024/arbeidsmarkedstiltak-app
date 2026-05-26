@@ -78,7 +78,9 @@ format:
             margin: 0 0 0.25rem;
           }
           .tab1-figurer > div { min-width: 0; }
-          .tab1-figurer svg { width: 100%; height: auto; display: block; }
+          /* max-width holder SVG-en på sin nominale størrelse (500×300) på
+             desktop, men skalerer ned ved smalere viewport. */
+          .tab1-figurer svg { max-width: 100%; height: auto; display: block; }
           @media (max-width: 900px) {
             .tab1-figurer { grid-template-columns: 1fr; }
           }
@@ -295,11 +297,11 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
   };
 
   const hovedfigur = Plot.plot({
-    width:        540,
-    height:       340,
-    marginLeft:   60,
-    marginRight:  140,
-    marginBottom: 40,
+    width:        500,
+    height:       280,
+    marginLeft:   55,
+    marginRight:  130,
+    marginBottom: 35,
     x:     { label: null, type: "time" },
     y:     y_full,
     color: farger,
@@ -329,14 +331,12 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
 
   // Samme dimensjoner, marginer OG y-domain som hovedfigur — så plot-arealet
   // inni blir likt og avstandene mellom linjene er sammenlignbare.
-  // marginBottom: 40 (vs 30 på hovedfigur) gir plass til 2-linjes x-ticks
-  // ("Jul / 2024") uten å skvise plot-arealet.
   const zoomfigur = Plot.plot({
-    width:        540,
-    height:       340,
-    marginLeft:   60,
-    marginRight:  140,
-    marginBottom: 40,
+    width:        500,
+    height:       280,
+    marginLeft:   55,
+    marginRight:  130,
+    marginBottom: 35,
     x:     { label: null, type: "time", ticks: 4 },
     y:     { ...y_full, label: null },
     color: farger,
