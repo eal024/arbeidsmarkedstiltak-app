@@ -63,6 +63,24 @@ format:
             letter-spacing: 0.05em;
             margin: 1.5rem 0 0.25rem;
           }
+          .tab1-figurer {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            align-items: start;
+          }
+          .tab1-figurer .figur-tittel {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0 0 0.25rem;
+          }
+          .tab1-figurer svg { max-width: 100%; height: auto; }
+          @media (max-width: 900px) {
+            .tab1-figurer { grid-template-columns: 1fr; }
+          }
           .kildefooter {
             font-size: 0.8rem;
             color: #5d6d7e;
@@ -223,109 +241,33 @@ html`
 ```
 
 ```{ojs}
-//| label: hovedfigur
+//| label: brudd-data
 //| echo: false
-// Brudd-perioder (apr–jul 2025) tegnes som dempet stiplet linje for
-// arbeidssøkere. Inkluderer ett punkt på hver side (mars + august 2025)
-// så den stiplete delen kobler til de heldekkende segmentene.
-
+// Felles brudd-håndtering brukt av tab 1 (hovedfigur og zoom), tab 2 og
+// tab 3. Bridge-punkter (ett på hver side) kobler stiplet til heldekkende.
 brudd_periode_min = d3.min(oversikt.filter(d => d.brudd), d => d.periode)
 brudd_periode_max = d3.max(oversikt.filter(d => d.brudd), d => d.periode)
 bridge_start = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brudd_periode_min.getTime()) - 1]
 bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brudd_periode_max.getTime()) + 1]
-
-oversikt_normal = oversikt.filter(d =>
-  d.maalgruppe !== "Arbeidssøkere" || !d.brudd
-)
-oversikt_brudd = oversikt.filter(d =>
-  d.maalgruppe === "Arbeidssøkere" &&
-  d.periode.getTime() >= bridge_start.getTime() &&
-  d.periode.getTime() <= bridge_slutt.getTime()
-)
-
-// Endepunkts-etikett: siste punkt per målgruppe
-endepunkter = [...d3.group(oversikt, d => d.maalgruppe)]
-  .map(([m, rows]) => rows[rows.length - 1])
-
-Plot.plot({
-  marginLeft:   60,
-  marginRight:  170,
-  marginBottom: 40,
-  height: 420,
-  x: {
-    label:  null,
-    grid:   false,
-    type:   "time"
-  },
-  y: {
-    label:      "Antall deltakere",
-    grid:       true,
-    nice:       true,
-    domain:     [0, d3.max(oversikt, d => d.antall) * 1.05],
-    tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
-  },
-  color: {
-    domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
-    range:  ["#2c3e50", "#1a6b4a"]
-  },
-  marks: [
-    Plot.ruleY([0], { stroke: "#9ca3a3" }),
-
-    // Hovedlinjene
-    Plot.line(oversikt_normal, {
-      x:           "periode",
-      y:           "antall",
-      stroke:      "maalgruppe",
-      strokeWidth: 2,
-      curve:       "monotone-x"
-    }),
-
-    // Brudd-perioder: stiplet linje for å vise at tallene ikke er
-    // sammenlignbare med pre-brudd
-    Plot.line(oversikt_brudd, {
-      x:                "periode",
-      y:                "antall",
-      stroke:           "#9ca3a3",
-      strokeWidth:      2,
-      strokeDasharray:  "4,4"
-    }),
-
-    // Direkte etiketter ved linjens slutt
-    Plot.text(endepunkter, {
-      x:           "periode",
-      y:           "antall",
-      text:        d => d.maalgruppe,
-      textAnchor:  "start",
-      dx:          8,
-      fill:        "maalgruppe",
-      fontWeight:  600,
-      fontSize:    12
-    }),
-
-    // Hover-tooltip
-    Plot.tip(
-      oversikt,
-      Plot.pointerX({
-        x:      "periode",
-        y:      "antall",
-        stroke: "maalgruppe",
-        title:  d =>
-          `${d.maalgruppe}\n` +
-          `${fmt_mnd(d.periode)}\n` +
-          `${fmt_int(d.antall)} deltakere` +
-          (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
-      })
-    )
-  ]
-})
 ```
 
 ```{ojs}
-//| label: zoom-graf-24mnd
+//| label: tab1-figurer
 //| echo: false
-// Zoom på siste 24 mnd — så leseren faktisk ser nylig utvikling uten at
-// 2020-2023-svingingene dominerer øyet i hovedgrafen.
+// Hovedfigur (hele perioden) + zoom (siste 24 mnd) side-by-side.
+// 3fr-2fr-grid på desktop, stack til 1 kolonne under 900px.
 {
+  const oversikt_normal = oversikt.filter(d =>
+    d.maalgruppe !== "Arbeidssøkere" || !d.brudd
+  );
+  const oversikt_brudd = oversikt.filter(d =>
+    d.maalgruppe === "Arbeidssøkere" &&
+    d.periode.getTime() >= bridge_start.getTime() &&
+    d.periode.getTime() <= bridge_slutt.getTime()
+  );
+  const endepunkter = [...d3.group(oversikt, d => d.maalgruppe)]
+    .map(([m, rows]) => rows[rows.length - 1]);
+
   const cutoff_24 = unike_perioder[Math.max(0, unike_perioder.length - 24)];
   const data_24 = oversikt.filter(d => d.periode.getTime() >= cutoff_24.getTime());
   const data_24_normal = data_24.filter(d =>
@@ -339,42 +281,91 @@ Plot.plot({
   const ende_24 = [...d3.group(data_24, d => d.maalgruppe)]
     .map(([m, rows]) => rows[rows.length - 1]);
 
+  const farger = {
+    domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+    range:  ["#2c3e50", "#1a6b4a"]
+  };
+  const y_full = {
+    label:      "Antall deltakere",
+    grid:       true,
+    nice:       true,
+    domain:     [0, d3.max(oversikt, d => d.antall) * 1.05],
+    tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
+  };
+
+  const hovedfigur = Plot.plot({
+    width:        680,
+    height:       360,
+    marginLeft:   60,
+    marginRight:  140,
+    marginBottom: 30,
+    x:     { label: null, type: "time" },
+    y:     y_full,
+    color: farger,
+    marks: [
+      Plot.ruleY([0], { stroke: "#9ca3a3" }),
+      Plot.line(oversikt_normal, {
+        x: "periode", y: "antall", stroke: "maalgruppe",
+        strokeWidth: 2, curve: "monotone-x"
+      }),
+      Plot.line(oversikt_brudd, {
+        x: "periode", y: "antall",
+        stroke: "#9ca3a3", strokeWidth: 2, strokeDasharray: "4,4"
+      }),
+      Plot.text(endepunkter, {
+        x: "periode", y: "antall", text: d => d.maalgruppe,
+        textAnchor: "start", dx: 8, fill: "maalgruppe",
+        fontWeight: 600, fontSize: 12
+      }),
+      Plot.tip(oversikt, Plot.pointerX({
+        x: "periode", y: "antall", stroke: "maalgruppe",
+        title: d =>
+          `${d.maalgruppe}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere` +
+          (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
+      }))
+    ]
+  });
+
+  const zoomfigur = Plot.plot({
+    width:        420,
+    height:       360,
+    marginLeft:   55,
+    marginRight:  140,
+    marginBottom: 30,
+    x:     { label: null, type: "time", ticks: 4 },
+    y:     { label: null, grid: true, nice: true,
+             tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ") },
+    color: farger,
+    marks: [
+      Plot.ruleY([0], { stroke: "#9ca3a3" }),
+      Plot.line(data_24_normal, {
+        x: "periode", y: "antall", stroke: "maalgruppe",
+        strokeWidth: 2, curve: "monotone-x"
+      }),
+      Plot.line(data_24_brudd, {
+        x: "periode", y: "antall",
+        stroke: "#9ca3a3", strokeWidth: 2, strokeDasharray: "4,4"
+      }),
+      Plot.text(ende_24, {
+        x: "periode", y: "antall", text: d => d.maalgruppe,
+        textAnchor: "start", dx: 8, fill: "maalgruppe",
+        fontWeight: 600, fontSize: 12
+      })
+    ]
+  });
+
   return htl.html`
-    <div class="zoom-tittel">Siste 24 måneder — zoom</div>
-    ${Plot.plot({
-      marginLeft:   60,
-      marginRight:  170,
-      marginBottom: 30,
-      height: 220,
-      x: { label: null, type: "time" },
-      y: {
-        label:      null,
-        grid:       true,
-        nice:       true,
-        tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
-      },
-      color: {
-        domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
-        range:  ["#2c3e50", "#1a6b4a"]
-      },
-      marks: [
-        Plot.ruleY([0], { stroke: "#9ca3a3" }),
-        Plot.line(data_24_normal, {
-          x: "periode", y: "antall", stroke: "maalgruppe",
-          strokeWidth: 2, curve: "monotone-x"
-        }),
-        Plot.line(data_24_brudd, {
-          x: "periode", y: "antall",
-          stroke: "#9ca3a3", strokeWidth: 2, strokeDasharray: "4,4"
-        }),
-        Plot.text(ende_24, {
-          x: "periode", y: "antall", text: d => d.maalgruppe,
-          textAnchor: "start", dx: 8, fill: "maalgruppe",
-          fontWeight: 600, fontSize: 12
-        })
-      ]
-    })}
-  `
+    <div class="tab1-figurer">
+      <div>
+        <div class="figur-tittel">Hele perioden — januar 2019 til i dag</div>
+        ${hovedfigur}
+      </div>
+      <div>
+        <div class="figur-tittel">Siste 24 måneder</div>
+        ${zoomfigur}
+      </div>
+    </div>
+  `;
 }
 ```
 
@@ -387,6 +378,42 @@ viewof hg_maalgruppe = Inputs.radio(
   ["Arbeidssøkere", "Nedsatt arbeidsevne"],
   { label: "Målgruppe:", value: "Nedsatt arbeidsevne" }
 )
+```
+
+```{ojs}
+//| label: hg-kpi
+//| echo: false
+{
+  const total_naa     = siste_per_maalgruppe.get(hg_maalgruppe);
+  const total_for_aar = for_aar_per_maalgruppe.get(hg_maalgruppe);
+  const total_forrige = forrige_per_maalgruppe.get(hg_maalgruppe);
+  const delta_aar = (total_naa - total_for_aar) / total_for_aar * 100;
+  const delta_mnd = (total_naa - total_forrige) / total_forrige * 100;
+  return html`
+    <div class="kpi-overskrift">Per ${fmt_mnd(siste_periode)} — ${hg_maalgruppe.toLowerCase()}</div>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Totalt på tiltak</div>
+        <div class="kpi-value">${fmt_int(total_naa)}</div>
+        <div class="kpi-delta">deltakere</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Siste 12 mnd</div>
+        <div class="kpi-value ${delta_aar >= 0 ? "" : ""}">${fmt_pct(delta_aar)} %</div>
+        <div class="kpi-delta ${delta_aar >= 0 ? "opp" : "ned"}">
+          ${fmt_int(total_naa - total_for_aar)} deltakere
+        </div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Siste måned</div>
+        <div class="kpi-value">${fmt_pct(delta_mnd)} %</div>
+        <div class="kpi-delta ${delta_mnd >= 0 ? "opp" : "ned"}">
+          ${fmt_int(total_naa - total_forrige)} deltakere
+        </div>
+      </div>
+    </div>
+  `;
+}
 ```
 
 ```{ojs}
@@ -649,6 +676,49 @@ tt_csv_blob = {
 
 tt_csv_url = URL.createObjectURL(tt_csv_blob)
 tt_csv_filnavn = `arbeidsmarkedstiltak_${tt_maalgruppe.toLowerCase().replace(/\s+/g, "_").replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}_${tt_hovedgruppe.toLowerCase().replace(/\s+/g, "_").replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}.csv`
+```
+
+```{ojs}
+//| label: tt-kpi
+//| echo: false
+{
+  // Sum av valgt målgruppe × valgt hovedgruppe på siste / forrige / for_aar
+  const sum_periode = periode => d3.sum(
+    tt_filtrert.filter(d => d.periode.getTime() === periode.getTime()),
+    d => d.antall ?? 0
+  );
+  const total_naa     = sum_periode(siste_periode);
+  const total_for_aar = sum_periode(for_aar_periode);
+  const total_forrige = sum_periode(forrige_periode);
+  const delta_aar = total_for_aar > 0
+    ? (total_naa - total_for_aar) / total_for_aar * 100 : 0;
+  const delta_mnd = total_forrige > 0
+    ? (total_naa - total_forrige) / total_forrige * 100 : 0;
+  return html`
+    <div class="kpi-overskrift">Per ${fmt_mnd(siste_periode)} — ${tt_maalgruppe.toLowerCase()} / ${tt_hovedgruppe.toLowerCase()}</div>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Totalt i hovedgruppen</div>
+        <div class="kpi-value">${fmt_int(total_naa)}</div>
+        <div class="kpi-delta">deltakere</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Siste 12 mnd</div>
+        <div class="kpi-value">${fmt_pct(delta_aar)} %</div>
+        <div class="kpi-delta ${delta_aar >= 0 ? "opp" : "ned"}">
+          ${fmt_int(total_naa - total_for_aar)} deltakere
+        </div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Siste måned</div>
+        <div class="kpi-value">${fmt_pct(delta_mnd)} %</div>
+        <div class="kpi-delta ${delta_mnd >= 0 ? "opp" : "ned"}">
+          ${fmt_int(total_naa - total_forrige)} deltakere
+        </div>
+      </div>
+    </div>
+  `;
+}
 ```
 
 ```{ojs}

@@ -4,6 +4,22 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-26 — Side-by-side på tab 1 + KPI på tab 2 og tab 3
+
+**Etter live-verifisering kom to nye ønsker:**
+
+- **Tab 1 layout:** zoom-grafen flyttet fra under hovedfiguren til ved siden av (3fr 2fr-grid). Begynnelsen og slutten av tidsserien kan nå sammenlignes side om side. Stacker til 1 kolonne på mobil (<900px).
+- **KPI for tab 2 og tab 3** med samme stil som tab 1 (3 bokser: nivå + siste 12 mnd + siste måned). Reactive på radio/select-valg.
+  - Tab 2: total for valgt målgruppe (Arbeidssøkere: 13 032, −16.3 % siste 12 mnd, +4.3 % siste mnd)
+  - Tab 3: total for valgt målgruppe × hovedgruppe (Nedsatt/Opplæring: 13 452, −9.1 % siste 12 mnd, +0.9 % siste mnd)
+  - Endring vises både som % og absolutt antall deltakere (med opp/ned-fargekoding)
+
+Verifisert i playwright (lokal HTTP-server, 1280×900 viewport): 0 errors, 0 failed requests. KPI oppdaterer som forventet ved radio/select-bytte.
+
+Live på samme URL: https://eirikala.quarto.pub/along-the-way-in-time/arbeidsmarkedstiltak/
+
+---
+
 ## 2026-05-26 — Forbedringer fra dataviz-review + flytting til navbar + update.sh
 
 **Innspill fra uavhengig review-agent** (live URL åpnet med playwright): typografi/oppsett bra, men flere konkrete funn — bl.a. manglende brudd-markering i tab 2, ulike x-akser på tvers av small multiples som bryter Tufte-prinsippet, og at "siste utvikling" druknet i historikken på tab 1.
