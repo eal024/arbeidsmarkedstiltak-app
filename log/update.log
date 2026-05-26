@@ -1,0 +1,652 @@
+[2026-05-26T13:32:10+02:00] === Oppdatering startet ===
+[2026-05-26T13:32:10+02:00] Kjører pipeline 00 → 03 ...
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: ‘rvest’
+
+The following object is masked from ‘package:readr’:
+
+    guess_encoding
+
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Henter lenker fra 4 sider ...
+
+Fant 36 TILT-tidsserie-filer.
+
+# A tibble: 36 × 2
+   aar_kilde filnavn                                                            
+   <chr>     <chr>                                                              
+ 1 current   2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsse…
+ 2 current   2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tid…
+ 3 current   2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Ti…
+ 4 current   2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsse…
+ 5 current   2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsse…
+ 6 current   2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsser…
+ 7 current   2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering.…
+ 8 current   2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demograf…
+ 9 current   2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering…
+10 2025      202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+11 2025      202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+12 2025      202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+13 2025      202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+14 2025      202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+15 2025      202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+16 2025      202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+17 2025      202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+18 2025      202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+19 2024      202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+20 2024      202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+21 2024      202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+22 2024      202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+23 2024      202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+24 2024      202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+25 2024      202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+26 2024      202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+27 2024      202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+28 2023      202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+29 2023      202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+30 2023      202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+31 2023      202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+32 2023      202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+33 2023      202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+34 2023      202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+35 2023      202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+36 2023      202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+
+----------------------------------------------------------------------
+Allerede lokalt: 36 filer (hoppes over)
+Lastes ned:      0 filer
+
+
+======================================================================
+Ferdig. Totalt i /home/eirik/Documents/arbeidsmarkedstiltak-app/data/raw/nav_excel/tidsserie_alder:
+   201912_TILT010_tiltak_tidsserie_maaned.xlsx 
+   201912_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202012_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202112_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202212_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202312_TILT100_hovedgruppe_demografi_tidsserie_maaned.xlsx 
+   202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   2026-04_TILT130_demografi_tidsserie_maaned.xlsx 
+   2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Identifisert 45 TILT-filer (41 nytt format, 4 gammelt format):
+# A tibble: 45 × 5
+   filnavn                                           tilt_kode   aar   mnd fmt  
+   <chr>                                             <chr>     <int> <int> <chr>
+ 1 201912_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2019    NA gamm…
+ 2 202012_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2020    NA gamm…
+ 3 202112_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2021    NA gamm…
+ 4 202212_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2022    NA gamm…
+ 5 202312_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2023    NA nytt 
+ 6 202312_TILT100_hovedgruppe_demografi_tidsserie_m… TILT100    2023    NA nytt 
+ 7 202312_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2023    NA nytt 
+ 8 202312_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2023    NA nytt 
+ 9 202312_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2023    NA nytt 
+10 202312_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2023    NA nytt 
+11 202312_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2023    NA nytt 
+12 202312_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2023    NA nytt 
+13 202312_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2023    NA nytt 
+14 202312_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2023    NA nytt 
+15 202312_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2023    NA nytt 
+16 202412_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2024    NA nytt 
+17 202412_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2024    NA nytt 
+18 202412_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2024    NA nytt 
+19 202412_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2024    NA nytt 
+20 202412_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2024    NA nytt 
+21 202412_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2024    NA nytt 
+22 202412_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2024    NA nytt 
+23 202412_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2024    NA nytt 
+24 202412_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2024    NA nytt 
+25 202412_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2024    NA nytt 
+26 202512_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2025    NA nytt 
+27 202512_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2025    NA nytt 
+28 202512_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2025    NA nytt 
+29 202512_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2025    NA nytt 
+30 202512_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2025    NA nytt 
+31 202512_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2025    NA nytt 
+32 202512_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2025    NA nytt 
+33 202512_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2025    NA nytt 
+34 202512_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2025    NA nytt 
+35 202512_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2025    NA nytt 
+36 2026-04_TILT130_demografi_tidsserie_maaned.xlsx   TILT130    2026    NA nytt 
+37 2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og… TILT100    2026     4 nytt 
+38 2026.04_TILT110 Tiltaksdeltakere paa lonnstilsku… TILT110    2026     4 nytt 
+39 2026.04_TILT120 Tiltaksdeltakere paa arbeidsprak… TILT120    2026     4 nytt 
+40 2026.04_TILT130 Tiltaksdeltakere paa opplaering.… TILT130    2026     4 nytt 
+41 2026.04_TILT140 Tiltaksdeltakere paa oppfolging.… TILT140    2026     4 nytt 
+42 2026.04_TILT150 Tiltaksdeltakere paa avklaring. … TILT150    2026     4 nytt 
+43 2026.04_TILT160 Tiltaksdeltakere paa arbeidsrett… TILT160    2026     4 nytt 
+44 2026.04_TILT170 Tiltaksdeltakere paa tilrettelag… TILT170    2026     4 nytt 
+45 2026.04_TILT180 Tiltaksdeltakere paa jobbskaping… TILT180    2026     4 nytt 
+
+----------------------------------------------------------------------
+Parser TILT100 (hovedgruppe-tidsserier)
+
+  202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  202312_TILT100_hovedgruppe_demografi_tidsserie_maaned.xlsx
+  202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+
+  Rader: 1196
+  Periode: 2023-01-01 – 2026-04-01
+  Målgrupper: Arbeidssøkere, Nedsatt arbeidsevne, Andre
+  Hovedgrupper: Lønnstilskudd, Arbeidspraksis, Opplæring, Oppfølging, Avklaringstiltak, Jobbskaping og egenetablering, Tilrettelagt arbeid, Arbeidsrettet rehabilitering, Tilrettelegging
+
+----------------------------------------------------------------------
+Parser TILT110–180 (undertype-tidsserier)
+
+  202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202312_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202412_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202512_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  2026-04_TILT130_demografi_tidsserie_maaned.xlsx
+  2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+
+  Rader: 4280
+  Hovedgrupper representert: Lønnstilskudd, Arbeidspraksis, Opplæring, Oppfølging, Avklaringstiltak, Arbeidsrettet rehabilitering, Tilrettelagt arbeid, Jobbskaping og egenetablering, Tilrettelegging
+
+----------------------------------------------------------------------
+Parser TILT030 (gammelt format, 2019-2022)
+
+  201912_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202012_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202112_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202212_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+
+  Rader (rå, alder-detaljert): 32916
+  Aggregert hovedgruppe: 1092 rader
+  Aggregert undertype:   4272 rader
+
+  Samlet periode etter merge: 2019-01-01 – 2026-04-01
+
+  Etter dedup — hovedgruppe: 2012 rader, undertype: 7476 rader
+
+----------------------------------------------------------------------
+Sanity-sjekker
+
+  Konsistens-avvik: 63 (3.1%)
+  Største 5 avvik:
+# A tibble: 5 × 6
+  maalgruppe    hovedgruppe periode    sum_undertyper antall_hovedgruppe  diff
+  <chr>         <chr>       <date>              <int>              <int> <int>
+1 Arbeidssøkere Opplæring   2025-08-01           2959               2966    -7
+2 Andre         Oppfølging  2023-06-01            585                590    -5
+3 Arbeidssøkere Opplæring   2025-07-01           2124               2129    -5
+4 Andre         Oppfølging  2023-03-01            559                563    -4
+5 Andre         Oppfølging  2023-08-01            565                569    -4
+
+======================================================================
+Lagret:
+   /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed/hovedgruppe_tidsserie.{rds,csv} 
+   /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed/undertype_tidsserie.{rds,csv} 
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Oversikt: 176 rader (2 målgrupper × 88 perioder)
+Hovedgruppe: 1320 rader (15 målgruppe×hovedgruppe-kombinasjoner)
+Tiltakstype: 5140 rader (80 unike serier)
+
+----------------------------------------------------------------------
+Sanity-sjekk: oversikt vs sum av hovedgrupper
+
+  Konsistens-avvik: 0/176 (skal være 0 — oversikt = sum av hovedgrupper)
+
+======================================================================
+Lagret til /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed:
+  oversikt_aggregert.{rds,csv}    — Tab 1
+  hovedgruppe_aggregert.{rds,csv} — Tab 2
+  tiltakstype_aggregert.{rds,csv} — Tab 3
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+
+Attaching package: ‘jsonlite’
+
+The following object is masked from ‘package:purrr’:
+
+    flatten
+
+Skriver JSON-filer til /home/eirik/Documents/arbeidsmarkedstiltak-app/data/web:
+  oversikt.json — 14.9K bytes (176 rader)
+  hovedgrupper.json — 154K bytes (1320 rader)
+  tiltakstyper_arbeidssokere.json — 297K bytes (2044 rader)
+  tiltakstyper_nedsatt.json — 476K bytes (3096 rader)
+
+Alle JSON-filer er under 500 KB.
+  metadata.json   — generert 2026-05-26T13:32:41+0200
+[2026-05-26T13:32:41+02:00] Ny data oppdaget. Diff:
+1d0
+< 2668865beb848a5523c213b9228429f7  data/web/metadata.json
+3a3
+> d37a2a7842567eb7e848ea32ac51b631  data/web/metadata.json
+[2026-05-26T13:32:41+02:00] Kopierer qmd + JSON til /home/eirik/Documents/homepage/arbeidsmarkedstiltak ...
+[2026-05-26T13:32:41+02:00] Kopiering ferdig.
+[2026-05-26T13:32:41+02:00] === Oppdatering ferdig — manuelle steg gjenstår: ===
+[2026-05-26T13:32:41+02:00]   1. cd /home/eirik/Documents/arbeidsmarkedstiltak-app && git status && git commit -am 'Månedlig oppdatering YYYY-MM'
+[2026-05-26T13:32:41+02:00]   2. cd ~/Documents/homepage && quarto publish quarto-pub --no-prompt --no-browser
+[2026-05-26T13:32:41+02:00]   3. cd ~/Documents/homepage && git status && git commit -am 'Oppdater arbeidsmarkedstiltak YYYY-MM'
+[2026-05-26T13:33:01+02:00] === Oppdatering startet ===
+[2026-05-26T13:33:01+02:00] Kjører pipeline 00 → 03 ...
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: ‘rvest’
+
+The following object is masked from ‘package:readr’:
+
+    guess_encoding
+
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Henter lenker fra 4 sider ...
+
+Fant 36 TILT-tidsserie-filer.
+
+# A tibble: 36 × 2
+   aar_kilde filnavn                                                            
+   <chr>     <chr>                                                              
+ 1 current   2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsse…
+ 2 current   2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tid…
+ 3 current   2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Ti…
+ 4 current   2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsse…
+ 5 current   2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsse…
+ 6 current   2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsser…
+ 7 current   2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering.…
+ 8 current   2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demograf…
+ 9 current   2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering…
+10 2025      202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+11 2025      202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+12 2025      202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+13 2025      202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+14 2025      202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+15 2025      202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+16 2025      202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+17 2025      202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+18 2025      202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+19 2024      202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+20 2024      202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+21 2024      202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+22 2024      202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+23 2024      202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+24 2024      202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+25 2024      202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+26 2024      202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+27 2024      202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+28 2023      202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsser…
+29 2023      202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tids…
+30 2023      202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tid…
+31 2023      202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsser…
+32 2023      202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsser…
+33 2023      202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsseri…
+34 2023      202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. …
+35 2023      202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi…
+36 2023      202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering …
+
+----------------------------------------------------------------------
+Allerede lokalt: 36 filer (hoppes over)
+Lastes ned:      0 filer
+
+
+======================================================================
+Ferdig. Totalt i /home/eirik/Documents/arbeidsmarkedstiltak-app/data/raw/nav_excel/tidsserie_alder:
+   201912_TILT010_tiltak_tidsserie_maaned.xlsx 
+   201912_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202012_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202112_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202212_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx 
+   202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202312_TILT100_hovedgruppe_demografi_tidsserie_maaned.xlsx 
+   202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT130_opplaring_demografi_tidsserie_maaned.xlsx 
+   202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+   2026-04_TILT130_demografi_tidsserie_maaned.xlsx 
+   2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx 
+   2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx 
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Identifisert 45 TILT-filer (41 nytt format, 4 gammelt format):
+# A tibble: 45 × 5
+   filnavn                                           tilt_kode   aar   mnd fmt  
+   <chr>                                             <chr>     <int> <int> <chr>
+ 1 201912_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2019    NA gamm…
+ 2 202012_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2020    NA gamm…
+ 3 202112_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2021    NA gamm…
+ 4 202212_TILT030_tiltak_og_alder_tidsserie_maaned.… TILT030    2022    NA gamm…
+ 5 202312_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2023    NA nytt 
+ 6 202312_TILT100_hovedgruppe_demografi_tidsserie_m… TILT100    2023    NA nytt 
+ 7 202312_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2023    NA nytt 
+ 8 202312_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2023    NA nytt 
+ 9 202312_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2023    NA nytt 
+10 202312_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2023    NA nytt 
+11 202312_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2023    NA nytt 
+12 202312_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2023    NA nytt 
+13 202312_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2023    NA nytt 
+14 202312_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2023    NA nytt 
+15 202312_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2023    NA nytt 
+16 202412_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2024    NA nytt 
+17 202412_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2024    NA nytt 
+18 202412_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2024    NA nytt 
+19 202412_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2024    NA nytt 
+20 202412_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2024    NA nytt 
+21 202412_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2024    NA nytt 
+22 202412_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2024    NA nytt 
+23 202412_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2024    NA nytt 
+24 202412_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2024    NA nytt 
+25 202412_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2024    NA nytt 
+26 202512_TILT100 Tiltaksdeltakere. Hovedgruppe og … TILT100    2025    NA nytt 
+27 202512_TILT110 Tiltaksdeltakere paa lonnstilskud… TILT110    2025    NA nytt 
+28 202512_TILT120 Tiltaksdeltakere paa arbeidspraks… TILT120    2025    NA nytt 
+29 202512_TILT130 Tiltaksdeltakere paa opplaering. … TILT130    2025    NA nytt 
+30 202512_TILT130_opplaring_demografi_tidsserie_maa… TILT130    2025    NA nytt 
+31 202512_TILT140 Tiltaksdeltakere paa oppfolging. … TILT140    2025    NA nytt 
+32 202512_TILT150 Tiltaksdeltakere paa avklaring. D… TILT150    2025    NA nytt 
+33 202512_TILT160 Tiltaksdeltakere paa arbeidsrette… TILT160    2025    NA nytt 
+34 202512_TILT170 Tiltaksdeltakere paa tilrettelagt… TILT170    2025    NA nytt 
+35 202512_TILT180 Tiltaksdeltakere paa jobbskaping … TILT180    2025    NA nytt 
+36 2026-04_TILT130_demografi_tidsserie_maaned.xlsx   TILT130    2026    NA nytt 
+37 2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og… TILT100    2026     4 nytt 
+38 2026.04_TILT110 Tiltaksdeltakere paa lonnstilsku… TILT110    2026     4 nytt 
+39 2026.04_TILT120 Tiltaksdeltakere paa arbeidsprak… TILT120    2026     4 nytt 
+40 2026.04_TILT130 Tiltaksdeltakere paa opplaering.… TILT130    2026     4 nytt 
+41 2026.04_TILT140 Tiltaksdeltakere paa oppfolging.… TILT140    2026     4 nytt 
+42 2026.04_TILT150 Tiltaksdeltakere paa avklaring. … TILT150    2026     4 nytt 
+43 2026.04_TILT160 Tiltaksdeltakere paa arbeidsrett… TILT160    2026     4 nytt 
+44 2026.04_TILT170 Tiltaksdeltakere paa tilrettelag… TILT170    2026     4 nytt 
+45 2026.04_TILT180 Tiltaksdeltakere paa jobbskaping… TILT180    2026     4 nytt 
+
+----------------------------------------------------------------------
+Parser TILT100 (hovedgruppe-tidsserier)
+
+  202312_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  202312_TILT100_hovedgruppe_demografi_tidsserie_maaned.xlsx
+  202412_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  202512_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+  2026.04_TILT100 Tiltaksdeltakere. Hovedgruppe og demografi. Tidsserie maaned.xlsx
+
+  Rader: 1196
+  Periode: 2023-01-01 – 2026-04-01
+  Målgrupper: Arbeidssøkere, Nedsatt arbeidsevne, Andre
+  Hovedgrupper: Lønnstilskudd, Arbeidspraksis, Opplæring, Oppfølging, Avklaringstiltak, Jobbskaping og egenetablering, Tilrettelagt arbeid, Arbeidsrettet rehabilitering, Tilrettelegging
+
+----------------------------------------------------------------------
+Parser TILT110–180 (undertype-tidsserier)
+
+  202312_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202312_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202312_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202312_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202312_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202312_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202312_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202312_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202312_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  202412_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202412_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202412_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202412_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202412_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202412_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202412_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202412_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202412_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  202512_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  202512_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  202512_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  202512_TILT130_opplaring_demografi_tidsserie_maaned.xlsx
+  202512_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  202512_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  202512_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  202512_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  202512_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+  2026-04_TILT130_demografi_tidsserie_maaned.xlsx
+  2026.04_TILT110 Tiltaksdeltakere paa lonnstilskudd. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT120 Tiltaksdeltakere paa arbeidspraksis. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT130 Tiltaksdeltakere paa opplaering. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT140 Tiltaksdeltakere paa oppfolging. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT150 Tiltaksdeltakere paa avklaring. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT160 Tiltaksdeltakere paa arbeidsrettet rehabilitering. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT170 Tiltaksdeltakere paa tilrettelagt arbeid. Demografi. Tidsserie maaned.xlsx
+  2026.04_TILT180 Tiltaksdeltakere paa jobbskaping og egenetablering og tilrettelegging. Demografi. Tidsserie maaned.xlsx
+
+  Rader: 4280
+  Hovedgrupper representert: Lønnstilskudd, Arbeidspraksis, Opplæring, Oppfølging, Avklaringstiltak, Arbeidsrettet rehabilitering, Tilrettelagt arbeid, Jobbskaping og egenetablering, Tilrettelegging
+
+----------------------------------------------------------------------
+Parser TILT030 (gammelt format, 2019-2022)
+
+  201912_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202012_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202112_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+  202212_TILT030_tiltak_og_alder_tidsserie_maaned.xlsx
+
+  Rader (rå, alder-detaljert): 32916
+  Aggregert hovedgruppe: 1092 rader
+  Aggregert undertype:   4272 rader
+
+  Samlet periode etter merge: 2019-01-01 – 2026-04-01
+
+  Etter dedup — hovedgruppe: 2012 rader, undertype: 7476 rader
+
+----------------------------------------------------------------------
+Sanity-sjekker
+
+  Konsistens-avvik: 63 (3.1%)
+  Største 5 avvik:
+# A tibble: 5 × 6
+  maalgruppe    hovedgruppe periode    sum_undertyper antall_hovedgruppe  diff
+  <chr>         <chr>       <date>              <int>              <int> <int>
+1 Arbeidssøkere Opplæring   2025-08-01           2959               2966    -7
+2 Andre         Oppfølging  2023-06-01            585                590    -5
+3 Arbeidssøkere Opplæring   2025-07-01           2124               2129    -5
+4 Andre         Oppfølging  2023-03-01            559                563    -4
+5 Andre         Oppfølging  2023-08-01            565                569    -4
+
+======================================================================
+Lagret:
+   /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed/hovedgruppe_tidsserie.{rds,csv} 
+   /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed/undertype_tidsserie.{rds,csv} 
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+Oversikt: 176 rader (2 målgrupper × 88 perioder)
+Hovedgruppe: 1320 rader (15 målgruppe×hovedgruppe-kombinasjoner)
+Tiltakstype: 5140 rader (80 unike serier)
+
+----------------------------------------------------------------------
+Sanity-sjekk: oversikt vs sum av hovedgrupper
+
+  Konsistens-avvik: 0/176 (skal være 0 — oversikt = sum av hovedgrupper)
+
+======================================================================
+Lagret til /home/eirik/Documents/arbeidsmarkedstiltak-app/data/clean/parsed:
+  oversikt_aggregert.{rds,csv}    — Tab 1
+  hovedgruppe_aggregert.{rds,csv} — Tab 2
+  tiltakstype_aggregert.{rds,csv} — Tab 3
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+here() starts at /home/eirik/Documents/arbeidsmarkedstiltak-app
+
+Attaching package: ‘jsonlite’
+
+The following object is masked from ‘package:purrr’:
+
+    flatten
+
+Skriver JSON-filer til /home/eirik/Documents/arbeidsmarkedstiltak-app/data/web:
+  oversikt.json — 14.9K bytes (176 rader)
+  hovedgrupper.json — 154K bytes (1320 rader)
+  tiltakstyper_arbeidssokere.json — 297K bytes (2044 rader)
+  tiltakstyper_nedsatt.json — 476K bytes (3096 rader)
+
+Alle JSON-filer er under 500 KB.
+  metadata.json   — generert 2026-05-26T13:33:30+0200
+[2026-05-26T13:33:30+02:00] Ingen endring i data/web/ — ingen ny NAV-data ennå.

@@ -4,6 +4,36 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-05-26 — Forbedringer fra dataviz-review + flytting til navbar + update.sh
+
+**Innspill fra uavhengig review-agent** (live URL åpnet med playwright): typografi/oppsett bra, men flere konkrete funn — bl.a. manglende brudd-markering i tab 2, ulike x-akser på tvers av small multiples som bryter Tufte-prinsippet, og at "siste utvikling" druknet i historikken på tab 1.
+
+**Implementert (alle 4 forbedrings-bolker brukeren valgte):**
+
+1. **Brudd-markering i tab 2 (Hovedgrupper)** — `brudd`-flagget var allerede i `hovedgrupper.json` fra pipelinen, men ikke brukt i frontend. Lagt på samme bridge-logikk som tab 1/3. Verifisert: 6 stiplete linjer for arbeidssøker-hovedgruppene apr–jul 2025.
+2. **Lik x-akse på tvers** av small multiples i tab 2 og 3 — eksplisitt `domain: [unike_perioder[0], siste_periode]` og `ticks: 4`. Nå er 2025 samme sted i alle paneler.
+3. **Skjul utfasede tiltak (tab 3) med toggle.** Utfaset = siste-12-mnd-snitt < 5 % av all-time max. Default skjult, meta-tekst viser antall skjulte. Konsistent styling: grå panel-tittel matcher hvilke paneler som er skjult.
+4. **Tab 1 KPI-finpuss + zoom-graf:**
+   - KPI-delta byttet fra «fra forrige måned» → «siste 12 mnd» (mer informativt, mindre støy)
+   - «PER APRIL 2026» overskrift over KPI-rekken (i stedet for å gjenta måneden per boks)
+   - Ny mini-graf «SISTE 24 MÅNEDER — ZOOM» under hovedfiguren — siste-utvikling drukner ikke lenger i historikken
+
+**Navbar-flytting (krav 4):**
+- Ny side på `homepage/arbeidsmarkedstiltak/index.qmd` (toppnivå, ikke blogg)
+- Navbar utvidet med «Job Programmes» mellom Blog og Presentations
+- Gammel post flyttet til `homepage/legacy/` — blog-listingen er ren
+
+**Månedlig oppdatering (krav 3, web-research blokkert):**
+- `update.sh` lagt til — idempotent. Sjekker dato >= 20, kjører pipeline 00→03, sammenlikner JSON-snapshots (eksklusive `metadata.json` pga timestamp), kopierer til homepage hvis ny data, og printer hvilke commit/publish-kommandoer brukeren må kjøre selv.
+- Auto-commit unngås bevisst — brukeren verifiserer før publisering.
+- NAVs faktiske publiseringsdato ble ikke verifisert (`WebSearch`/`WebFetch` blokkert i økten). Den 20. er trygt utgangspunkt; juster `MIN_DAG` i skriptet etter behov.
+
+**Publisert til:** https://eirikala.quarto.pub/along-the-way-in-time/arbeidsmarkedstiltak/
+
+**Neste:** Verifisere månedlig rytme mot faktisk NAV-publisering (krever web-tilgang); evt. legge mer eksplisitt «utfaset 2022»-tekst på panel-tittel i tab 3.
+
+---
+
 ## 2026-05-26 — Fase 4: Tab 3 (Tiltakstyper) med small multiples + CSV
 
 **Gjort:**

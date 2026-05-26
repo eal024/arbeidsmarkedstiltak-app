@@ -2,14 +2,24 @@
 
 ## Aktivt
 
-- [ ] Vurder å legge appen i navbar (Q8)
-- [ ] Lag månedlig oppdateringsskript `update.sh` (kjør 00→03 og kopier til homepage)
+- [ ] Verifiser NAVs faktiske publiseringsdato (krever web-tilgang). Juster `MIN_DAG` i update.sh deretter.
+- [ ] Vurder cron-oppsett av update.sh (f.eks. daglig 09:00 fra dag 20 til 5 i påfølgende måned)
 
 ## Mulig polish (utsatt)
 
-- [ ] Tick-granularitet på små-paneler: enkelte Plot.plot-paneler i Tab 2 og Tab 3 viser 3-måneders ticks i stedet for år (Plot velger auto basert på bredde). Vurder eksplisitt `ticks: 4` eller `interval: d3.timeYear`.
 - [ ] Stack-plot som alternativ visning i Tab 3 (toggle radio)
 - [ ] Budsjettkobling (kap. 634) i sidepanel for valgt undertype
+- [ ] Mer eksplisitt «utfaset 2022/2023»-merking på panel-tittel i tab 3 (i dag vises bare grå farge)
+
+## Lukket — review-runde 2026-05-26
+
+- [x] Brudd-markering i Tab 2 (Hovedgrupper) — port bridge-logikk fra Tab 1/3
+- [x] Lik x-akse på tvers av small multiples (Tab 2 og Tab 3) — eksplisitt `domain` + `ticks: 4`
+- [x] Skjul utfasede tiltak i Tab 3 med toggle (default skjult, definert som siste-12-mnd-snitt < 5 % av max)
+- [x] KPI-delta i Tab 1 = siste 12 mnd (i stedet for «fra forrige måned»)
+- [x] Tab 1: zoom-graf med siste 24 mnd nederst
+- [x] Flytt appen ut av posts/ og inn i navbar som «Job Programmes»
+- [x] update.sh for månedlig oppdatering (idempotent, trygt utgangspunkt)
 
 ## Lukket — Fase 4 (Tab 3 Tiltakstype)
 

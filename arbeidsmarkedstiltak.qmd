@@ -10,11 +10,18 @@ format:
     include-in-header:
       text: |
         <style>
+          .kpi-overskrift {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 1.5rem 0 0.5rem;
+          }
           .kpi-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1.25rem;
-            margin: 1.5rem 0 2rem;
+            margin: 0 0 2rem;
           }
           @media (max-width: 768px) {
             .kpi-grid { grid-template-columns: 1fr; }
@@ -48,6 +55,13 @@ format:
             color: #111;
             line-height: 1.35;
             margin: 0.5rem 0 1rem;
+          }
+          .zoom-tittel {
+            font-size: 0.85rem;
+            color: #5d6d7e;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 1.5rem 0 0.25rem;
           }
           .kildefooter {
             font-size: 0.8rem;
@@ -131,6 +145,9 @@ unike_perioder = [...new Set(oversikt.map(d => d.periode.getTime()))]
 
 siste_periode   = unike_perioder[unike_perioder.length - 1]
 forrige_periode = unike_perioder[unike_perioder.length - 2]
+// Året før — for siste-12-mnd-endring som hovedindikator
+i_for_aar       = Math.max(0, unike_perioder.length - 13)
+for_aar_periode = unike_perioder[i_for_aar]
 start_periode   = unike_perioder[0]
 
 sum_per_maalgruppe = periode => d3.rollup(
@@ -141,11 +158,12 @@ sum_per_maalgruppe = periode => d3.rollup(
 
 siste_per_maalgruppe   = sum_per_maalgruppe(siste_periode)
 forrige_per_maalgruppe = sum_per_maalgruppe(forrige_periode)
+for_aar_per_maalgruppe = sum_per_maalgruppe(for_aar_periode)
 start_per_maalgruppe   = sum_per_maalgruppe(start_periode)
 
 totalt_naa     = d3.sum([...siste_per_maalgruppe.values()])
-totalt_forrige = d3.sum([...forrige_per_maalgruppe.values()])
-delta_mnd_pct  = (totalt_naa - totalt_forrige) / totalt_forrige * 100
+totalt_for_aar = d3.sum([...for_aar_per_maalgruppe.values()])
+delta_aar_pct  = (totalt_naa - totalt_for_aar) / totalt_for_aar * 100
 ```
 
 ```{ojs}
@@ -172,30 +190,32 @@ html`
   siden 2019 — arbeidssøker-tiltakene svinger i takt med konjunkturen.
 </div>
 
+<div class="kpi-overskrift">Per ${fmt_mnd(siste_periode)}</div>
+
 <div class="kpi-grid">
   <div class="kpi-box">
-    <div class="kpi-label">Totalt på tiltak — ${fmt_mnd(siste_periode)}</div>
+    <div class="kpi-label">Totalt på tiltak</div>
     <div class="kpi-value">${fmt_n(totalt_naa).replace(/,/g, " ")}</div>
-    <div class="kpi-delta ${delta_mnd_pct >= 0 ? "opp" : "ned"}">
-      ${fmt_pct(delta_mnd_pct)} % fra forrige måned
+    <div class="kpi-delta ${delta_aar_pct >= 0 ? "opp" : "ned"}">
+      ${fmt_pct(delta_aar_pct)} % siste 12 mnd
     </div>
   </div>
 
   <div class="kpi-box">
     <div class="kpi-label">Arbeidssøkere</div>
     <div class="kpi-value">${fmt_n(siste_per_maalgruppe.get("Arbeidssøkere")).replace(/,/g, " ")}</div>
-    <div class="kpi-delta">
-      ${fmt_pct((siste_per_maalgruppe.get("Arbeidssøkere") / start_per_maalgruppe.get("Arbeidssøkere") - 1) * 100)} %
-      siden januar 2019
+    <div class="kpi-delta ${siste_per_maalgruppe.get("Arbeidssøkere") >= for_aar_per_maalgruppe.get("Arbeidssøkere") ? "opp" : "ned"}">
+      ${fmt_pct((siste_per_maalgruppe.get("Arbeidssøkere") / for_aar_per_maalgruppe.get("Arbeidssøkere") - 1) * 100)} %
+      siste 12 mnd
     </div>
   </div>
 
   <div class="kpi-box">
     <div class="kpi-label">Nedsatt arbeidsevne</div>
     <div class="kpi-value">${fmt_n(siste_per_maalgruppe.get("Nedsatt arbeidsevne")).replace(/,/g, " ")}</div>
-    <div class="kpi-delta opp">
-      ${fmt_pct((siste_per_maalgruppe.get("Nedsatt arbeidsevne") / start_per_maalgruppe.get("Nedsatt arbeidsevne") - 1) * 100)} %
-      siden januar 2019
+    <div class="kpi-delta ${siste_per_maalgruppe.get("Nedsatt arbeidsevne") >= for_aar_per_maalgruppe.get("Nedsatt arbeidsevne") ? "opp" : "ned"}">
+      ${fmt_pct((siste_per_maalgruppe.get("Nedsatt arbeidsevne") / for_aar_per_maalgruppe.get("Nedsatt arbeidsevne") - 1) * 100)} %
+      siste 12 mnd
     </div>
   </div>
 </div>
@@ -300,6 +320,64 @@ Plot.plot({
 })
 ```
 
+```{ojs}
+//| label: zoom-graf-24mnd
+//| echo: false
+// Zoom på siste 24 mnd — så leseren faktisk ser nylig utvikling uten at
+// 2020-2023-svingingene dominerer øyet i hovedgrafen.
+{
+  const cutoff_24 = unike_perioder[Math.max(0, unike_perioder.length - 24)];
+  const data_24 = oversikt.filter(d => d.periode.getTime() >= cutoff_24.getTime());
+  const data_24_normal = data_24.filter(d =>
+    d.maalgruppe !== "Arbeidssøkere" || !d.brudd
+  );
+  const data_24_brudd = data_24.filter(d =>
+    d.maalgruppe === "Arbeidssøkere" &&
+    d.periode.getTime() >= bridge_start.getTime() &&
+    d.periode.getTime() <= bridge_slutt.getTime()
+  );
+  const ende_24 = [...d3.group(data_24, d => d.maalgruppe)]
+    .map(([m, rows]) => rows[rows.length - 1]);
+
+  return htl.html`
+    <div class="zoom-tittel">Siste 24 måneder — zoom</div>
+    ${Plot.plot({
+      marginLeft:   60,
+      marginRight:  170,
+      marginBottom: 30,
+      height: 220,
+      x: { label: null, type: "time" },
+      y: {
+        label:      null,
+        grid:       true,
+        nice:       true,
+        tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ")
+      },
+      color: {
+        domain: ["Arbeidssøkere", "Nedsatt arbeidsevne"],
+        range:  ["#2c3e50", "#1a6b4a"]
+      },
+      marks: [
+        Plot.ruleY([0], { stroke: "#9ca3a3" }),
+        Plot.line(data_24_normal, {
+          x: "periode", y: "antall", stroke: "maalgruppe",
+          strokeWidth: 2, curve: "monotone-x"
+        }),
+        Plot.line(data_24_brudd, {
+          x: "periode", y: "antall",
+          stroke: "#9ca3a3", strokeWidth: 2, strokeDasharray: "4,4"
+        }),
+        Plot.text(ende_24, {
+          x: "periode", y: "antall", text: d => d.maalgruppe,
+          textAnchor: "start", dx: 8, fill: "maalgruppe",
+          fontWeight: 600, fontSize: 12
+        })
+      ]
+    })}
+  `
+}
+```
+
 ## Hovedgrupper
 
 ```{ojs}
@@ -334,6 +412,10 @@ hg_siste_12 = {
   const cutoff = unike_perioder[unike_perioder.length - 12];
   return hg_filtrert.filter(d => d.periode.getTime() >= cutoff.getTime());
 }
+
+// Brudd-håndtering for arbeidssøker-hovedgrupper (apr–jul 2025). Bruker
+// samme bridge-logikk som Tab 1 / Tab 3 — globalt definert i Tab 1-cella.
+hg_har_brudd = hg_filtrert.some(d => d.brudd)
 ```
 
 ```{ojs}
@@ -346,6 +428,19 @@ htl.html`
     const data_siste  = hg_siste_12.filter(d => d.hovedgruppe === hg);
     const siste_verdi = data[data.length - 1]?.antall ?? 0;
 
+    // Brudd-segment med bridge-punkter (mars + august 2025 — ett punkt på
+    // hver side av bruddet for å koble stipling til heldekkende segment).
+    const data_brudd = hg_har_brudd
+      ? data.filter(d =>
+          d.periode.getTime() >= bridge_start.getTime() &&
+          d.periode.getTime() <= bridge_slutt.getTime()
+        )
+      : [];
+    const data_normal = hg_har_brudd ? data.filter(d => !d.brudd) : data;
+    const data_siste_normal = hg_har_brudd
+      ? data_siste.filter(d => !d.brudd)
+      : data_siste;
+
     return htl.html`<div class="hg-panel">
       <div class="hg-tittel">
         <span>${hg}</span>
@@ -357,7 +452,12 @@ htl.html`
         marginRight:  12,
         marginTop:    8,
         marginBottom: 22,
-        x: { label: null, type: "time" },
+        x: {
+          label:  null,
+          type:   "time",
+          domain: [unike_perioder[0], unike_perioder[unike_perioder.length - 1]],
+          ticks:  4
+        },
         y: {
           label:      null,
           grid:       true,
@@ -366,14 +466,21 @@ htl.html`
         },
         marks: [
           Plot.ruleY([0], { stroke: "#9ca3a3" }),
-          Plot.line(data, {
+          Plot.line(data_normal, {
             x:           "periode",
             y:           "antall",
             stroke:      "#9ca3a3",
             strokeWidth: 1.5,
             curve:       "monotone-x"
           }),
-          Plot.line(data_siste, {
+          data_brudd.length > 0 ? Plot.line(data_brudd, {
+            x:                "periode",
+            y:                "antall",
+            stroke:           "#9ca3a3",
+            strokeWidth:      1.5,
+            strokeDasharray:  "3,3"
+          }) : null,
+          Plot.line(data_siste_normal, {
             x:           "periode",
             y:           "antall",
             stroke:      "#1a6b4a",
@@ -384,9 +491,10 @@ htl.html`
             x:     "periode",
             y:     "antall",
             title: d =>
-              `${hg}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere`
+              `${hg}\n${fmt_mnd(d.periode)}\n${fmt_int(d.antall)} deltakere` +
+              (d.brudd ? "\n(registeromlegging — ikke sammenlignbart)" : "")
           }))
-        ]
+        ].filter(m => m !== null)
       })}
     </div>`;
   })}
@@ -438,6 +546,10 @@ viewof tt_hovedgruppe = Inputs.select(
   tt_hovedgrupper_sortert,
   { label: "Hovedgruppe:", value: tt_hovedgrupper_sortert[0] }
 )
+viewof tt_vis_utfasede = Inputs.toggle({
+  label: "Vis utfasede tiltak",
+  value: false
+})
 ```
 
 ```{ojs}
@@ -445,29 +557,52 @@ viewof tt_hovedgruppe = Inputs.select(
 //| echo: false
 tt_filtrert = tiltakstyper.filter(d => d.hovedgruppe === tt_hovedgruppe)
 
-// Undertyper: aktive først (sortert etter siste verdi), utfasede sist
-// (sortert etter historisk max). En undertype regnes som utfaset hvis den
-// mangler i siste globale periode — f.eks. "Utvidet oppfølging i NAV"
-// (avsluttet 2023) eller "Resultatbasert finansiering" (avsluttet 2022).
-tt_undertyper_sortert = {
-  const alle_ut  = [...new Set(tt_filtrert.map(d => d.undertype))];
-  const siste    = unike_perioder[unike_perioder.length - 1];
-  const verdi_siste = d3.rollup(
-    tt_filtrert.filter(d => d.periode.getTime() === siste.getTime() && d.antall != null),
-    v => v[0].antall,
-    d => d.undertype
-  );
-  const max_hist = d3.rollup(
-    tt_filtrert,
-    v => d3.max(v, d => d.antall),
-    d => d.undertype
-  );
-  const aktive   = alle_ut.filter(ut => verdi_siste.has(ut))
-    .sort((a, b) => d3.descending(verdi_siste.get(a), verdi_siste.get(b)));
-  const utfasede = alle_ut.filter(ut => !verdi_siste.has(ut))
-    .sort((a, b) => d3.descending(max_hist.get(a), max_hist.get(b)));
-  return [...aktive, ...utfasede];
+// Undertyper deles i aktive og utfasede. En undertype regnes som utfaset
+// dersom siste-12-mnd-snitt er under 5 % av all-time max — fanger både
+// helt avsluttede tiltak (Resultatbasert finansiering 2022) og tiltak som
+// fortsatt har sporadisk aktivitet, men er reelt utfaset (Utdanning gikk
+// fra 7000 til 6 under Opplæring/Nedsatt).
+tt_undertype_status = {
+  const alle_ut = [...new Set(tt_filtrert.map(d => d.undertype))];
+  const cutoff  = unike_perioder[unike_perioder.length - 12];
+  const status  = new Map();
+  for (const ut of alle_ut) {
+    const rader     = tt_filtrert.filter(d => d.undertype === ut);
+    const med_verdi = rader.filter(d => d.antall != null);
+    const max_hist  = d3.max(med_verdi, d => d.antall) ?? 0;
+    const siste_12  = med_verdi.filter(d => d.periode.getTime() >= cutoff.getTime());
+    const snitt_12  = siste_12.length > 0 ? d3.mean(siste_12, d => d.antall) : 0;
+    const siste_rad = med_verdi[med_verdi.length - 1];
+    const er_utfaset = max_hist > 0 && (snitt_12 / max_hist < 0.05);
+    status.set(ut, {
+      er_utfaset,
+      max_hist,
+      siste_verdi: siste_rad?.antall ?? 0,
+      siste_periode: siste_rad?.periode ?? null
+    });
+  }
+  return status;
 }
+
+// Aktive først (sortert etter siste verdi), utfasede sist (sortert etter
+// historisk max). Filtrert basert på vis-utfasede-toggle.
+tt_undertyper_sortert = {
+  const alle_ut = [...tt_undertype_status.keys()];
+  const aktive   = alle_ut.filter(ut => !tt_undertype_status.get(ut).er_utfaset)
+    .sort((a, b) => d3.descending(
+      tt_undertype_status.get(a).siste_verdi,
+      tt_undertype_status.get(b).siste_verdi
+    ));
+  const utfasede = alle_ut.filter(ut => tt_undertype_status.get(ut).er_utfaset)
+    .sort((a, b) => d3.descending(
+      tt_undertype_status.get(a).max_hist,
+      tt_undertype_status.get(b).max_hist
+    ));
+  return tt_vis_utfasede ? [...aktive, ...utfasede] : aktive;
+}
+
+tt_antall_utfasede = [...tt_undertype_status.values()]
+  .filter(s => s.er_utfaset).length
 
 tt_siste_12 = {
   const cutoff = unike_perioder[unike_perioder.length - 12];
@@ -521,8 +656,11 @@ tt_csv_filnavn = `arbeidsmarkedstiltak_${tt_maalgruppe.toLowerCase().replace(/\s
 //| echo: false
 htl.html`
 <div class="tt-meta">
-  ${tt_undertyper_sortert.length} undertyper i hovedgruppen
+  ${tt_undertyper_sortert.length} undertyper vises i hovedgruppen
   «${tt_hovedgruppe}» — målgruppe: ${tt_maalgruppe.toLowerCase()}.
+  ${tt_antall_utfasede > 0 && !tt_vis_utfasede
+    ? html` <span style="color:#9ca3a3;">(${tt_antall_utfasede} utfaset${tt_antall_utfasede > 1 ? "" : ""} skjult — toggle for å vise)</span>`
+    : ""}
   <span class="tt-csv">
     <a href="${tt_csv_url}" download="${tt_csv_filnavn}">Last ned CSV ↓</a>
   </span>
@@ -538,15 +676,11 @@ htl.html`
   ${tt_undertyper_sortert.map(ut => {
     const data        = tt_filtrert.filter(d => d.undertype === ut);
     const data_siste  = tt_siste_12.filter(d => d.undertype === ut);
-    // For utfasede tiltak er siste rad ofte null (prikket) — vis siste
-    // ikke-null verdi i stedet, og grå farge som signal.
-    const data_med_verdi = data.filter(d => d.antall != null);
-    const siste_rad   = data_med_verdi[data_med_verdi.length - 1];
-    const siste_verdi = siste_rad?.antall ?? 0;
-    const siste_globale = unike_perioder[unike_perioder.length - 1];
-    const er_aktiv    = siste_rad
-      ? siste_rad.periode.getTime() === siste_globale.getTime()
-      : false;
+    const status_ut   = tt_undertype_status.get(ut);
+    // Bruker samme utfaset-definisjon som filteringen — så panel-tittelens
+    // grå/grønn matcher hvilke paneler som er skjult/synlig.
+    const siste_verdi = status_ut.siste_verdi;
+    const er_aktiv    = !status_ut.er_utfaset;
 
     // Brudd-segment for denne undertypen (kun arbeidssøkere)
     const data_brudd = tt_har_brudd
@@ -573,7 +707,12 @@ htl.html`
         marginRight:  12,
         marginTop:    8,
         marginBottom: 22,
-        x: { label: null, type: "time" },
+        x: {
+          label:  null,
+          type:   "time",
+          domain: [unike_perioder[0], unike_perioder[unike_perioder.length - 1]],
+          ticks:  4
+        },
         y: {
           label:      null,
           grid:       true,
