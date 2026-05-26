@@ -299,7 +299,7 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
     height:       340,
     marginLeft:   60,
     marginRight:  140,
-    marginBottom: 30,
+    marginBottom: 40,
     x:     { label: null, type: "time" },
     y:     y_full,
     color: farger,
@@ -327,17 +327,18 @@ bridge_slutt = unike_perioder[unike_perioder.findIndex(p => p.getTime() === brud
     ]
   });
 
-  // Samme dimensjoner og marginer som hovedfigur — så de to grafene står
-  // i samme format og kan sammenlignes direkte.
+  // Samme dimensjoner, marginer OG y-domain som hovedfigur — så plot-arealet
+  // inni blir likt og avstandene mellom linjene er sammenlignbare.
+  // marginBottom: 40 (vs 30 på hovedfigur) gir plass til 2-linjes x-ticks
+  // ("Jul / 2024") uten å skvise plot-arealet.
   const zoomfigur = Plot.plot({
     width:        540,
     height:       340,
     marginLeft:   60,
     marginRight:  140,
-    marginBottom: 30,
+    marginBottom: 40,
     x:     { label: null, type: "time", ticks: 4 },
-    y:     { label: null, grid: true, nice: true,
-             tickFormat: d => d3.format(",.0f")(d).replace(/,/g, " ") },
+    y:     { ...y_full, label: null },
     color: farger,
     marks: [
       Plot.ruleY([0], { stroke: "#9ca3a3" }),
