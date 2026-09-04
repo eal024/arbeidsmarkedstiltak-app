@@ -4,6 +4,31 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-09-04 — Månedlig oppdatering: mai–august 2026 lagt til
+
+Appen sto på april 2026 (siste kjøring 2026-05-26). Kjørt pipelinen 00→03
+manuelt (ikke via `update.sh`, fordi JSON-snapshot-sjekken der ikke fanger
+opp en kjøring der pipelinen allerede har oppdatert filene).
+
+- `00_last_ned.R` fant og lastet ned 9 nye filer med prefiks `202608_`
+  (TILT100–180, hele 2026 jan–aug). Merk nytt prefiksformat uten skilletegn
+  (`202608_` mot `2026.04_` i mai) — `mnd` blir NA i filoversikten i
+  `01_parse_nav.R`, men bare `aar` brukes videre, så parsingen er upåvirket.
+  Dedup velger `202608_` foran `2026.04_` (strengsortering), som ønsket.
+- Serien går nå 2019-01 – 2026-08. Jan–apr 2026 er identiske med publisert
+  versjon (ingen revisjon fra NAV). Konsistens-avvik undertype vs
+  hovedgruppe 3,6 % (maks 7 deltakere, prikkede celler) — samme bilde som
+  ved forrige kjøring (3,1 %).
+- Oversikt aug 2026: Arbeidssøkere 11 433, Nedsatt arbeidsevne 65 668.
+  Juli-dippen (9 593 / 60 984) er normal sommersesong.
+- `tiltakstyper_nedsatt.json` er 496 KB — rett under 500 KB-grensen. Ved
+  neste oppdatering må den trolig splittes (per hovedgruppe).
+- JSON kopiert til `homepage/arbeidsmarkedstiltak/data/web/`. qmd uendret.
+
+**Gjenstår:** `quarto publish quarto-pub` fra homepage + commit der.
+
+---
+
 ## 2026-05-26 — Side-by-side på tab 1 + KPI på tab 2 og tab 3
 
 **Etter live-verifisering kom to nye ønsker:**

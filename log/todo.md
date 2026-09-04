@@ -2,6 +2,10 @@
 
 ## Aktivt
 
+- [ ] Splitt `tiltakstyper_nedsatt.json` (496 KB, grensen er 500 KB) før neste månedsoppdatering — f.eks. én fil per hovedgruppe
+- [ ] `update.sh`: snapshot-sjekken sammenlikner før/etter pipeline; hvis pipelinen er kjørt manuelt først, melder den «ingen endring» og kopierer ikke. Vurder å sammenlikne mot homepage-kopien i stedet
+- [ ] `01_parse_nav.R`: regex for `mnd` godtar ikke prefiks uten skilletegn (`202608_`). Harmløst nå, men rett opp
+
 - [ ] Verifiser NAVs faktiske publiseringsdato (krever web-tilgang). Juster `MIN_DAG` i update.sh deretter.
 - [ ] Vurder cron-oppsett av update.sh (f.eks. daglig 09:00 fra dag 20 til 5 i påfølgende måned)
 
