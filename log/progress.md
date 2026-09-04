@@ -25,7 +25,7 @@ opp en kjøring der pipelinen allerede har oppdatert filene).
   neste oppdatering må den trolig splittes (per hovedgruppe).
 - JSON kopiert til `homepage/arbeidsmarkedstiltak/data/web/`. qmd uendret.
 
-**Gjenstår:** `quarto publish quarto-pub` fra homepage + commit der.
+**Publisert** samme dag: `quarto publish quarto-pub` fra homepage (commit `e6410c6`). Live-URL verifisert: metadata `sist_oppdatert = 2026-08-01`, august-tall i `oversikt.json`.
 
 ---
 
