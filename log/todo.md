@@ -2,7 +2,7 @@
 
 ## Aktivt
 
-- [ ] Splitt `tiltakstyper_nedsatt.json` (496 KB, grensen er 500 KB) før neste månedsoppdatering — f.eks. én fil per hovedgruppe
+- [ ] Splitt `tiltakstyper_nedsatt.json` — over grensen fra oktober-oppdateringen (518 KB, grensen er 500 KB). F.eks. én fil per hovedgruppe
 - [ ] `update.sh`: snapshot-sjekken sammenlikner før/etter pipeline; hvis pipelinen er kjørt manuelt først, melder den «ingen endring» og kopierer ikke. Vurder å sammenlikne mot homepage-kopien i stedet
 - [ ] `01_parse_nav.R`: regex for `mnd` godtar ikke prefiks uten skilletegn (`202608_`). Harmløst nå, men rett opp
 

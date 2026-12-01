@@ -4,6 +4,24 @@ Nyeste øverst. Korte entries — én ved hver naturlig pause, ikke kun ved økt
 
 ---
 
+## 2026-12-01 — Månedlig oppdatering: september–oktober 2026 lagt til
+
+Appen sto på august 2026. Kjørt pipelinen 00→03 manuelt (samme grunn som sist).
+
+- `00_last_ned.R` lastet ned 9 nye filer med prefiks `202610_` (TILT100–180).
+  November er ikke publisert av NAV ennå.
+- Serien går nå 2019-01 – 2026-10. Kvalitetssjekk mot forrige JSON-versjon:
+  ingen reviderte verdier t.o.m. august, ingen rader forsvunnet, ingen
+  dupliserte nøkler. Oversikt = sum av hovedgrupper (0/188 avvik).
+  Konsistens-avvik undertype vs hovedgruppe 3,6 % (maks 7, prikkede celler).
+- Oversikt okt 2026: Arbeidssøkere 13 578, Nedsatt arbeidsevne 69 793
+  (sep: 12 838 / 68 688).
+- `tiltakstyper_nedsatt.json` er nå 518 KB (506 KiB) — over 500 KB-grensen.
+  Publisert likevel; splitting står fortsatt i `log/todo.md`.
+- JSON kopiert til `homepage/arbeidsmarkedstiltak/data/web/`. qmd uendret.
+
+---
+
 ## 2026-09-04 — Månedlig oppdatering: mai–august 2026 lagt til
 
 Appen sto på april 2026 (siste kjøring 2026-05-26). Kjørt pipelinen 00→03
