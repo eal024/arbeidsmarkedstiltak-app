@@ -20,6 +20,10 @@ Appen sto på august 2026. Kjørt pipelinen 00→03 manuelt (samme grunn som sis
   Publisert likevel; splitting står fortsatt i `log/todo.md`.
 - JSON kopiert til `homepage/arbeidsmarkedstiltak/data/web/`. qmd uendret.
 
+**Publisert** samme dag: `quarto publish quarto-pub` fra homepage (commit `5d051fc`, pushet). Live-URL verifisert: metadata `sist_oppdatert = 2026-10-01`, JSON-filene identiske med app-repoet (md5). App-repo: commit `0c16613`, pushet.
+
+**Neste:** november-tall når NAV publiserer (samme rutine: 00→03 manuelt, kopier JSON, publiser). Splitt `tiltakstyper_nedsatt.json` først — se `log/todo.md`.
+
 ---
 
 ## 2026-09-04 — Månedlig oppdatering: mai–august 2026 lagt til

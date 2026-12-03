@@ -144,6 +144,6 @@ Hele tiltaksporteføljen for begge målgrupper. Ingen ekskludering. Tidsdimensjo
 
 ## Status
 
-**Fase:** Fase 0 bestått (2026-05-24) — Quarto + OJS + Plot.js verifisert med `2026-05-24_ojs_test.qmd`.
+**Fase:** Appen er live (tre faner) på https://eirikala.quarto.pub/along-the-way-in-time/arbeidsmarkedstiltak/ og er i månedlig drift. Data t.o.m. oktober 2026 (oppdatert 2026-12-01).
 
-Neste steg: **Fase 1** — utvide datapipelinen og bygge JSON-eksport. Se `notater/2026-05-24_implementeringsplan.md` for full faseinndeling.
+Neste steg: månedlig oppdatering når NAV publiserer nye tall. Åpne punkter står i `log/todo.md` — først splitting av `tiltakstyper_nedsatt.json`, som er over 500 KB.
